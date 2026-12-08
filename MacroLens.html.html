@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNTM1MDY5NjMwMjU5MTI1MjY5OCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzVhY2EyMzhiOWQ1NjFjNjBfMGQwZjc1NzlfbWFjcm9fbGVucy5odG1sLTcyNCJ9LCJleHAiOjE3OTY3Njk5ODEsImlhdCI6MTc5Njc2NjM4MSwiYWxnIjoiUlMyNTYifQ.pfSj_u2hrfTemg_L6BjUD64VQGiooPJKsatTCR9VSsr5zh0eJz9Vqfpg8-3xxwHh2mU4ua9mxx5W4QAekZeggSWIQH5Aqp64jgiOYOajof_P0ZhsDMIB-itBOCElIbyc76qwyKoa4Ts1WC16YF4IKesKTsHHauci8F-85HXHxrn-ig1SVR-ZvvDpQzfot6t5Cznop-ieTUEMFOXLwZf807gdjZxbcuuVe4aygsTJadGWdNwdt6kx91RA8dwv85pYmX_UkL_Cre2abmW0wGiNHlnLV2sO_4S6HMKljUW6zjwiVaT_OiG6xmJaB-fbCF9gDfL1YEVFzlamHJzZ5N3sZw","c_5aca238b9d561c60_0d0f7579_macro_lens.html-724")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MacroLens">
+  <meta name="theme-color" content="#059669">
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAtKADAAQAAAABAAAAtAAAAABW1ZZ5AAALoElEQVR4Ae2d228Vxx3Hf8fHFwINl4IxdgjmYtNcRSGBtBGu0tBItFWk3FrgD4gq5ylPkfJQqc+RqubJfUifQ9oEpUFNKwWQqiLRkJC0Lo0TYe6Em0kJpDipCdjZn90157IzO7v7O57xzHckOGd3Zn4zv8/v6z1zdmfmlFoG+icICQQ8IdDkiR9wAwQmCUDQEIJXBCBor8IJZyBoaMArAhC0V+GEMxA0NOAVAQjaq3DCGQgaGvCKAATtVTjhDAQNDXhFAIL2KpxwBoKGBrwiAEF7FU44A0FDA14RgKC9CiecgaChAa8IQNBehRPOQNDQgFcEIGivwglnIGhowCsCELRX4YQzEDQ04BUBCNqrcMIZCBoa8IoABO1VOOEMBA0NeEUAgvYqnHAGgoYGvCIAQXsVTjgDQUMDXhFotunN9f6Bhjc/dvMGvXfxJL0ytJ9eG36/4e252MD23o307D19tKljJbWVGx/y1t8+Zw1D472z5tpUwxzAvq6eyX8b2lfQCwd2We7RzDb/0sNP0/PrtsxsoxZbC2rIwYHlq1UoiX0NScwc16AEzQ7zR28oKSRf45gGJ2geR4aSQvI1jmlwgo4dx6ufBIITNN/xCCWF5Gsc0+AEzbfvQkkh+RrHNChBvzy4L6h70XzfnX0OKXl/Hzr0Byt83/3DS6dn9MGKzT+gWSFom0+ebAZHqm2+Uks8JZ2JJ7tFfQ5qyFEUFuq7TwCCdj9G6GEGAhB0Blgo6j4BCNr9GKGHGQhA0Blgoaj7BCBo92OEHmYgAEFngIWi7hOAoN2PEXqYgQAEnQEWirpPAIJ2P0boYQYCEHQGWCjqPgEI2v0YoYcZCEDQGWChqPsEIGj3Y4QeZiBgVdA8VzktmZRJs4F8GQImsTApI9ObZCtWBW2y5s2kTLJrOCtNwCQWJmWk+1Vpz6qgTda8mZSpdAjvG0fAJBYmZRrXQ8sbzaSteQttDWAjAy1hezbEq1z+6cZfSTib18aeMx/T8NURWjLndlo2dz7dnBinv184Tr88+Bb9ZnBvXrOo1yACrser1DLQP9Eg32EWBGacgNUx9Ix7iwa9JwBBex/isByEoMOKt/feQtDehzgsByHosOLtvbcQtPchDstBCDqseHvvLQTtfYjDchCCDive3nsLQXsf4rAcnBXb6TY6JLc1t9Bdi5Zlbuajy+fpusGcbhPDLU1lum9xl0nRqjJHrozQ6NdjVedCPoCgo+j3Luigg8+8mFkHO975He069mHmekkVftx9H72x9RdJWdpzj7z5azpw4Zi2TEiZGHIUiPYOwR/x3N77YIGeoGpMAIKOSeR43RpdVRe23ZajZnWVb7W00U+6768+iaNcBCDoXNimKrVG496nVm8oYGGq6uOr1tHc5tbCdmDA8ooVHwIg8dvh23sw3JDSAq7QBUn+oKuXOuctyG3l23Pm0Y/uvDt3fVSsJgBBV/PIfNRUKtG2AlfYp1avJ75lhyRDAII25HhjfFxZckfvJmVeWsY2zd2Ny2OjadWRX0MAgq4BojrkH69UpfXtd9LahR2qbOV5Hqr0dfYq89+NFgsjZSMAQRvy2n9+WFsyz5fDn695gHjIokoHzkPQKjaq8xC0ikzN+b+d0ws6z0OWbZoHM1+P36R3L0LQNWFIPYSgUxFNFTh77QodjfYPUaU1C9pp49KVquy686vnt9ODS7vrzscnDl48Qbb3iYv7MpteIWjDaLWWy/TOmSFt6SzDjrRH3fvOfELcJlI2AhC0Ia+2cjPtOf2xtvTPeh6gcskMqe7uBjey59Mhamtq0baHzHoCZvTr6wV3prWpmf567oh2GMBbmT1yx9pUNvcvvoPuXtSpLPf52Jf0wchpXKGVhNQZELSaTVUOf/zzvOPUL4dr0+9Jp12d90b7/fEef63RpwJSNgIQtCGvlugKzekvp/6trfHEqu/SnLJ+qJD2ZPHP/2+DPxWQshGAoA158Ria09unDmtrzG+dQzxZX5W+17Gaum9frMqm8YmJ6MvnR5P5+FKoxKTMgKCVaKoz4o//E198Rp98fqE6s+ZId086bbhxaOQUXfrq2qTF+I+oxjwONQQgaA2cyqzmirsXu08OVmbVvd/afS/Niybt16YSlejJaDKSLv3p5L+ms5tLuG03DcPwDQRtCKq56Raqt47rBc1j6EeX31Vned2S5dSVMtX0jyf+OV3P9BbgdAW8oVtRAgwtgUpx8bDg7OgVbfnHltfPcX4sZd7zcLSCu3I4U25Sz/PQNh5wJgRtGPxKQU/QBL15/B/amlsSrtA/XP4dbZ03alaQN0VDFKRsBCDobLymS7965L3p90lvehcunfzNmDiPhyzfX7YmPkx8/f3R9xPP46Q5AQjanFVVSR526CYrceHN0fKsOK1fsoLmaRbCHv7PWRqKNq5BKkYAgi7A79Uj+ivq5s5bV+TNnT3alvgn05CKE4CgCzDcOawfdlSuRunrUguax+SvDR8q0BNUjQlA0DGJHK/Hrl4i3U8B8151vBEN33/WjZ95ZcqZa5dz9ABVaglA0LVEMh7rrtIsZJ7037OwnRZH2xWoEoYbKjLZz0PQ2ZlV1Xj96AekWxH+UDR346GOVVV1Kg+4rtSGj5V2Q30PQReM/MhX/6W9n6on/rOYdYLmup/9b2ruRsGuoHpEAIIWkMFOzR2KTR0riWfYqRKGGyoy+c5jwm0+blW1dp8YpNEb1xPvMy9qm0v8Lyl9GdXhukhyBHCFFmDJK1l2V0wqMjX59snDdA2775viMioHQRthSi+0M+UhS5IF3VAlqTzOpROAoNMZGZXgL3fxxHyTCrwQNm1bBBM7KFNNAIKu5pH7iG+/vX7M/Gkfz9aT+sGh3J32sCIELRjUtBl4lU3h7kYlDbn3ELQcy8nH4Me/uJRq8dzo1dTtEFKNoEAiAQg6EUv+k2kz8NjyH44emlzdnb8V1FQRgKBVZHKe183tiE1iuBGTkH+FoIWZ8rpAnvyvSpyv2zxdVQ/nzQiUWgb6J8yKohQIuE8AV2j3Y4QeZiAAQWeAhaLuE4Cg3Y8RepiBgBOz7Xjn+2fv6SOeasmJlzW9MrQ/WmeHhaOTQBz7z+V4Wf9S+NLDT9Pz67YkhuzlwX30woFdiXk4aYeA6/GyOuTgv3SVmDlcnJfld0vshDicVmdDvKwKmocZacmkTJoN5MsQMImFSRmZ3iRbsSroeMyc3LWpsyZldPWRJ0fAJBYmZeR6VG/JqqBNNvQ2KVPvFs40goBJLEzKNKJvsU2rgo47gVcQkCIAQUuRhB0nCEDQToQBnZAiAEFLkYQdJwhA0E6EAZ2QIgBBS5GEHScIQNBOhAGdkCIAQUuRhB0nCEDQToQBnZAiAEFLkYQdJwhA0E6EAZ2QIgBBS5GEHScIQNBOhAGdkCIAQUuRhB0nCDixpjCNxPX+gbQiyvyxmzeCX6NYuQbQ9vROZaCEMmaFoIv4ygHkH73kfxvaVwS3RlG3BrAIV1frBjXkCG2NYtoaQFdFWaRfQQmaQdle81YkWFnrhuRrzCY4Qdte8xaDn4nXkHyNeQYn6NhxvPpJIDhB635s3rcQh+RrHLvgBM1bjIWSQvI1jmlQguatxULaL499ZZ9DSt7fhw79wQrvDci/GMB3PPhLou8PVqxv1hjS1QO+Np5AUEOOxuNEC7YJQNC2I4D2RQlA0KI4Ycw2AQjadgTQvigBCFoUJ4zZJgBB244A2hclAEGL4oQx2wQgaNsRQPuiBCBoUZwwZpsABG07AmhflAAELYoTxmwTgKBtRwDtixKAoEVxwphtAhC07QigfVECELQoThizTQCCth0BtC9KAIIWxQljtglA0LYjgPZFCUDQojhhzDYBCNp2BNC+KAEIWhQnjNkmAEHbjgDaFyUAQYvihDHbBCBo2xFA+6IEIGhRnDBmmwAEbTsCaF+UAAQtihPGbBOAoG1HAO2LEoCgRXHCmG0CELTtCKB9UQLfAJVhUC9AaIykAAAAAElFTkSuQmCC">
+  <link id="pwa-manifest-link" rel="manifest" href="blob:https://5efo88q6963qptxxjqavs62st1tk05u09t691tu69z0c2q2jmd-h1033611866.scf.usercontent.goog/32fbdaa4-4c13-419c-82a7-a09281782ccb">
+  <title>MacroLens — Local Phone Macro &amp; Protein Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    .safe-bottom-nav {
+      padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-btn { transition: transform 0.12s ease, background-color 0.15s ease; }
+    .tap-btn:active { transform: scale(0.96); }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-enter { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.bottom-0{bottom:0px}.bottom-3{bottom:0.75rem}.left-1\/2{left:50%}.top-16{top:4rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-9{height:2.25rem}.h-full{height:100%}.h-12{height:3rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-12{width:3rem}.w-14{width:3.5rem}.w-6{width:1.5rem}.w-8{width:2rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.max-w-\[125px\]{max-width:125px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-3xl{border-radius:1.5rem}.rounded-lg{border-radius:0.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-orange-100{--tw-border-opacity:1;border-color:rgb(255 237 213 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/40{background-color:rgb(15 23 42 / 0.4)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.object-cover{object-fit:cover}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-1{padding-bottom:0.25rem}.pb-6{padding-bottom:1.5rem}.pt-4{padding-top:1rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[1px\]{--tw-backdrop-blur:blur(1px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-100:hover{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-emerald-700:hover{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}</style></head>
+<body class="min-h-screen overflow-x-hidden">
+
+  <!-- App Shell (Phone-first centered container) -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 relative shadow-sm">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-line" class="lucide lucide-scan-line w-5 h-5"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-slate-900 leading-tight">MacroLens</h1>
+          <p class="text-[11px] font-medium text-emerald-700 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            Local iPhone &amp; Web App
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-install-help" type="button" class="tap-btn px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" class="lucide lucide-smartphone w-3.5 h-3.5"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+          <span>Install iPhone App</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="px-4 pt-4 pb-6 space-y-4">
+
+      <!-- ==================== VIEW 1: TODAY ==================== -->
+      <section id="view-today" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <p id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tue, Dec 8</p>
+            <h2 class="text-xl font-bold text-slate-900">Daily Macros</h2>
+          </div>
+          <button id="btn-go-snap" type="button" class="tap-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-4 h-4"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+            <span>Snap Meal</span>
+          </button>
+        </div>
+
+        <!-- Hero Protein & Fiber Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Protein</span>
+              <span id="today-protein-pct" class="text-xs font-bold text-emerald-600">0%</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="today-protein-val" class="text-2xl font-extrabold text-slate-900">0g</span>
+              <span id="today-protein-goal" class="text-xs font-medium text-slate-400">/ 150g</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+              <div id="today-protein-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="today-protein-rem" class="text-[11px] text-slate-500 mt-1.5 font-medium">150g left today</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Fiber</span>
+              <span id="today-fiber-pct" class="text-xs font-bold text-amber-600">0%</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="today-fiber-val" class="text-2xl font-extrabold text-slate-900">0g</span>
+              <span id="today-fiber-goal" class="text-xs font-medium text-slate-400">/ 30g</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+              <div id="today-fiber-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="today-fiber-rem" class="text-[11px] text-slate-500 mt-1.5 font-medium">30g left today</p>
+          </div>
+        </div>
+
+        <!-- Secondary Macros Bar -->
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm grid grid-cols-3 divide-x divide-slate-100 text-center">
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Calories</p>
+            <p id="today-cal-val" class="text-base font-bold text-slate-900">0</p>
+            <p id="today-cal-goal" class="text-[10px] text-slate-400">of 2,200</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Carbs</p>
+            <p id="today-carbs-val" class="text-base font-bold text-slate-900">0g</p>
+            <p id="today-carbs-goal" class="text-[10px] text-slate-400">of 220g</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Fat</p>
+            <p id="today-fat-val" class="text-base font-bold text-slate-900">0g</p>
+            <p id="today-fat-goal" class="text-[10px] text-slate-400">of 70g</p>
+          </div>
+        </div>
+
+        <!-- 1-Tap Quick Add (Favorites + Presets) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">1-Tap Quick Add &amp; Favorites</h3>
+            <button id="btn-browse-all" type="button" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Browse all 76 →</button>
+          </div>
+          <div id="quick-add-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-food-id="ff-chipotle-chk" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🥗</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Chipotle Chicken Bowl (Brown Rice, Beans, Salsa)</p>
+              <p class="text-[10px] font-semibold text-emerald-600">45g P · 11g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="us-yogurt-bowl" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🍓</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Greek Yogurt + Raspberries + Almonds</p>
+              <p class="text-[10px] font-semibold text-emerald-600">22g P · 9g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="us-eggs-toast" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🍳</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">3 Eggs &amp; Spinach w/ 2 Whole-Wheat Toast</p>
+              <p class="text-[10px] font-semibold text-emerald-600">26g P · 5g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="in-butter-home" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🍛</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Butter Chicken (Homemade Measured)</p>
+              <p class="text-[10px] font-semibold text-emerald-600">27g P · 3g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="us-chk-breast" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🍗</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Grilled Chicken Breast</p>
+              <p class="text-[10px] font-semibold text-emerald-600">31g P · 0g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="us-whey" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🥤</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Whey Protein Shake</p>
+              <p class="text-[10px] font-semibold text-emerald-600">24g P · 1g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="in-chana" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🥘</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Chana Masala / Chole</p>
+              <p class="text-[10px] font-semibold text-emerald-600">10g P · 8g Fb</p>
+            </div>
+          </button>
+        
+          <button type="button" data-food-id="it-margherita" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">🍕</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">Margherita Pizza (2 Slices)</p>
+              <p class="text-[10px] font-semibold text-emerald-600">22g P · 3.5g Fb</p>
+            </div>
+          </button>
+        </div>
+        </div>
+
+        <!-- Today's Meal Log -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Today's Meals</h3>
+            <span id="today-meal-count" class="text-xs font-medium text-slate-400">0 items</span>
+          </div>
+          <div id="today-log-list" class="space-y-2">
+          <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-200 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700">No meals logged yet today</p>
+            <p class="text-xs text-slate-400">Tap a Quick Add chip above, snap a food photo, or pick from the 76-item database.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: SNAP FOOD ==================== -->
+      <section id="view-snap" class="hidden space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Snap &amp; Analyze Food</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Take a photo or pick an image to match macros from the local database.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+          <div id="snap-preview-box" class="relative w-full h-56 rounded-xl bg-slate-900 overflow-hidden flex flex-col items-center justify-center text-slate-300">
+            <video id="live-video" class="hidden w-full h-full object-cover" autoplay="" playsinline="" muted=""></video>
+            <img id="snap-preview-img" class="hidden w-full h-full object-cover" alt="Captured meal preview">
+            <div id="snap-placeholder" class="text-center px-6 space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-6 h-6"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+              </div>
+              <p class="text-sm font-semibold text-white">Ready to Scan Your Meal</p>
+              <p class="text-xs text-slate-400">Use your iPhone camera or tap a sample dish below</p>
+            </div>
+            <button id="btn-capture-frame" type="button" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 tap-btn px-5 py-2.5 rounded-full bg-emerald-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="aperture" class="lucide lucide-aperture w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m14.31 8 5.74 9.94"></path><path d="M9.69 8h11.48"></path><path d="m7.38 12 5.74-9.94"></path><path d="M9.69 16 3.95 6.06"></path><path d="M14.31 16H2.83"></path><path d="m16.62 12-5.74 9.94"></path></svg>
+              <span>Capture Photo</span>
+            </button>
+          </div>
+
+          <input id="camera-file-input" type="file" accept="image/*" capture="environment" class="hidden">
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-open-phone-camera" type="button" class="tap-btn py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-4 h-4"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+              <span>Take / Pick Photo</span>
+            </button>
+            <button id="btn-toggle-live-cam" type="button" class="tap-btn py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="video" class="lucide lucide-video w-4 h-4"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+              <span id="live-cam-label">Live Camera</span>
+            </button>
+          </div>
+
+          <div class="pt-1">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Or Test With 1-Tap Sample Photo</p>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-sample="indian" class="sample-snap-btn tap-btn p-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-100 text-center">
+                <div class="text-xl">🍛</div>
+                <div class="text-[10px] font-semibold text-orange-900 truncate mt-0.5">Butter Chk</div>
+              </button>
+              <button type="button" data-sample="mexican" class="sample-snap-btn tap-btn p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 text-center">
+                <div class="text-xl">🥗</div>
+                <div class="text-[10px] font-semibold text-emerald-900 truncate mt-0.5">Chipotle</div>
+              </button>
+              <button type="button" data-sample="italian" class="sample-snap-btn tap-btn p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-100 text-center">
+                <div class="text-xl">🍕</div>
+                <div class="text-[10px] font-semibold text-rose-900 truncate mt-0.5">Margherita</div>
+              </button>
+              <button type="button" data-sample="american" class="sample-snap-btn tap-btn p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-100 text-center">
+                <div class="text-xl">🐟</div>
+                <div class="text-[10px] font-semibold text-amber-900 truncate mt-0.5">Salmon</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Results Panel -->
+        <div id="snap-results-panel" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Top Database Matches</h3>
+              <p id="snap-color-summary" class="text-[11px] text-slate-500">Analyzed on-device</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Tap to Log</span>
+          </div>
+
+          <div id="snap-cuisine-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-snap-cuisine="All" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All Cuisines</button>
+            <button type="button" data-snap-cuisine="Indian" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Indian</button>
+            <button type="button" data-snap-cuisine="Mexican" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Mexican</button>
+            <button type="button" data-snap-cuisine="Italian" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Italian</button>
+            <button type="button" data-snap-cuisine="American" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">American</button>
+          </div>
+
+          <div id="snap-matches-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: FOOD DATABASE ==================== -->
+      <section id="view-database" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Global Food Database</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tap filters &amp; star favorites — minimal typing</p>
+          </div>
+          <button id="btn-open-custom" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-3.5 h-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span>Custom</span>
+          </button>
+        </div>
+
+        <!-- Cuisine Filter Chips -->
+        <div class="space-y-2">
+          <div id="filter-cuisine-row" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-cuisine="All" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All Cuisines</button>
+            <button type="button" data-cuisine="American" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇺🇸 American</button>
+            <button type="button" data-cuisine="Indian" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇮🇳 Indian</button>
+            <button type="button" data-cuisine="Mexican" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇲🇽 Mexican</button>
+            <button type="button" data-cuisine="Italian" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇮🇹 Italian</button>
+          </div>
+
+          <!-- Source Filter Chips -->
+          <div id="filter-source-row" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-source="All" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shrink-0">All Sources</button>
+            <button type="button" data-source="Restaurant" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🍽️ Restaurant</button>
+            <button type="button" data-source="Fast Food" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🍔 Fast Food</button>
+            <button type="button" data-source="Grocery" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🛒 Grocery</button>
+            <button type="button" data-source="Homemade" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🏠 Homemade</button>
+          </div>
+
+          <!-- Macro Quick Toggles + Sort Pills -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button id="toggle-high-protein" type="button" class="tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">💪 25g+ Protein</button>
+            <button id="toggle-high-fiber" type="button" class="tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🌾 5g+ Fiber</button>
+            <button type="button" data-sort="protein" class="db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">↓ Top Protein</button>
+            <button type="button" data-sort="fiber" class="db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">↓ Top Fiber</button>
+          </div>
+
+          <!-- Optional Search -->
+          <input id="db-search-input" type="search" placeholder="Optional keyword filter (e.g. Chipotle, Dosa, Salmon)..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="db-count-label">76 foods</span>
+          <span>Tap ★ to pin · Tap item to log</span>
+        </div>
+
+        <div id="db-food-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: PROTEIN DASHBOARD ==================== -->
+      <section id="view-dashboard" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Protein Dashboard</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Track intake consistency over time</p>
+          </div>
+          <button id="btn-toggle-demo" type="button" class="tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Demo History: ON
+          </button>
+        </div>
+
+        <!-- Timeframe Segmented Control: Day, 5-Day, Week, Month, Year -->
+        <div class="bg-slate-200/70 p-1 rounded-2xl grid grid-cols-5 gap-1">
+          <button type="button" data-range="day" class="dash-range-btn py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm">Day</button>
+          <button type="button" data-range="5day" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">5-Day</button>
+          <button type="button" data-range="week" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Week</button>
+          <button type="button" data-range="month" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Month</button>
+          <button type="button" data-range="year" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Year</button>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p id="kpi-avg-label" class="text-[11px] font-medium text-slate-400">Today Protein</p>
+            <p id="kpi-avg-protein" class="text-lg font-extrabold text-emerald-600 mt-0.5">0g</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-400">Avg Fiber</p>
+            <p id="kpi-avg-fiber" class="text-lg font-extrabold text-amber-600 mt-0.5">0g</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-400">Goal Hit</p>
+            <p id="kpi-goal-hit" class="text-lg font-extrabold text-slate-900 mt-0.5">0%</p>
+          </div>
+        </div>
+
+        <!-- Main Protein Chart -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 id="chart-title" class="text-sm font-bold text-slate-800">Today's Protein by Meal</h3>
+            <span id="chart-target-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Goal: 150g/day</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="protein-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Daily Goal Steppers (Zero Typing!) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">Daily Targets (Tap +/-)</h3>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Protein Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="protein" data-delta="-5" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-protein" class="w-14 text-center text-xs font-bold text-slate-900">150g</span>
+                <button type="button" data-goal="protein" data-delta="5" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 font-bold text-emerald-800">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Fiber Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="fiber" data-delta="-2" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-fiber" class="w-14 text-center text-xs font-bold text-slate-900">30g</span>
+                <button type="button" data-goal="fiber" data-delta="2" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-amber-800">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Calorie Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="calories" data-delta="-50" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-calories" class="w-14 text-center text-xs font-bold text-slate-900">2200</span>
+                <button type="button" data-goal="calories" data-delta="50" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-slate-800">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Data Backup / Reset -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-2">
+          <button id="btn-export-json" type="button" class="tap-btn flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+            <span>Export Backup</span>
+          </button>
+          <button id="btn-reset-data" type="button" class="tap-btn py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">
+            Clear Logs
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="safe-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <button type="button" data-tab="today" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" class="lucide lucide-home w-5 h-5"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span class="text-[10px] mt-0.5">Today</span>
+      </button>
+      <button type="button" data-tab="snap" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-5 h-5"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+        <span class="text-[10px] mt-0.5">Snap</span>
+      </button>
+      <button type="button" data-tab="database" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="utensils" class="lucide lucide-utensils w-5 h-5"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+        <span class="text-[10px] mt-0.5">Foods</span>
+      </button>
+      <button type="button" data-tab="dashboard" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" class="lucide lucide-bar-chart-3 w-5 h-5"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+        <span class="text-[10px] mt-0.5">Dashboard</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== LOG MEAL BOTTOM SHEET ==================== -->
+  <div id="log-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div id="sheet-emoji" class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">🍽️</div>
+          <div>
+            <h3 id="sheet-title" class="text-base font-bold text-slate-900 leading-tight">Food Name</h3>
+            <p id="sheet-meta" class="text-xs text-slate-500 mt-0.5">Cuisine · Source · Serving</p>
+          </div>
+        </div>
+        <button id="btn-close-sheet" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-5 gap-1.5 bg-slate-50 rounded-2xl p-3 text-center">
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Calories</p>
+          <p id="sheet-cal" class="text-sm font-bold text-slate-900">0</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-emerald-600">Protein</p>
+          <p id="sheet-protein" class="text-sm font-extrabold text-emerald-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-amber-600">Fiber</p>
+          <p id="sheet-fiber" class="text-sm font-extrabold text-amber-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Carbs</p>
+          <p id="sheet-carbs" class="text-sm font-bold text-slate-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Fat</p>
+          <p id="sheet-fat" class="text-sm font-bold text-slate-700">0g</p>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold text-slate-700">Portion Size</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-portion="0.5" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">0.5x</button>
+          <button type="button" data-portion="1" class="portion-pill py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">1x</button>
+          <button type="button" data-portion="1.5" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">1.5x</button>
+          <button type="button" data-portion="2" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">2x</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold text-slate-700">Meal</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-meal="Breakfast" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Breakfast</button>
+          <button type="button" data-meal="Lunch" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">Lunch</button>
+          <button type="button" data-meal="Dinner" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Dinner</button>
+          <button type="button" data-meal="Snack" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Snack</button>
+        </div>
+      </div>
+
+      <button id="btn-confirm-log" type="button" class="tap-btn w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md">
+        Add to Today's Log
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM FOOD STEPPER SHEET ==================== -->
+  <div id="custom-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Quick Custom Food</h3>
+          <p class="text-xs text-slate-500">Tap +/- steppers — saves to your local database</p>
+        </div>
+        <button id="btn-close-custom" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <input id="custom-name-input" type="text" placeholder="Optional name (defaults to Custom Meal)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-ccuisine="American" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">American</button>
+        <button type="button" data-ccuisine="Indian" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Indian</button>
+        <button type="button" data-ccuisine="Mexican" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Mexican</button>
+        <button type="button" data-ccuisine="Italian" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Italian</button>
+      </div>
+
+      <div class="space-y-2.5 bg-slate-50 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-700">Protein (g)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="protein" data-cdelta="-5" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-protein" class="w-12 text-center text-xs font-bold">25g</span>
+            <button type="button" data-cmacro="protein" data-cdelta="5" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-700">Fiber (g)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="fiber" data-cdelta="-2" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-fiber" class="w-12 text-center text-xs font-bold">4g</span>
+            <button type="button" data-cmacro="fiber" data-cdelta="2" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-700">Calories</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="calories" data-cdelta="-50" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-calories" class="w-12 text-center text-xs font-bold">350</span>
+            <button type="button" data-cmacro="calories" data-cdelta="50" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-200 font-bold">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-save-custom" type="button" class="tap-btn w-full py-3.5 rounded-2xl bg-emerald-600 text-white text-sm font-bold shadow-md">
+        Save &amp; Log Food
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLE IPHONE INSTALL MODAL ==================== -->
+  <div id="install-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📱</span>
+          <h3 class="text-base font-bold text-slate-900">Install on Apple iPhone</h3>
+        </div>
+        <button id="btn-close-install" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        MacroLens includes Apple Web App metadata, a 180×180 Home Screen icon, and full-screen standalone mode so it installs on your iPhone like a native app with all data stored locally.
+      </p>
+      <div class="bg-slate-50 rounded-2xl p-3 space-y-2 text-xs text-slate-700">
+        <p><span class="font-bold text-slate-900">1. Host or Open over HTTPS:</span> iPhone's Files app blocks interactive HTML apps. Drop <code class="bg-slate-200 px-1 rounded">macro_lens.html</code> onto a free static host (like Netlify Drop or GitHub Pages) to get an <code class="bg-slate-200 px-1 rounded">https://</code> link.</p>
+        <p><span class="font-bold text-slate-900">2. Open in Safari &amp; Tap Share (□↑):</span> Open that link in Safari on your iPhone and tap Share.</p>
+        <p><span class="font-bold text-slate-900">3. Tap "Add to Home Screen":</span> MacroLens installs with its own icon and runs full-screen with all data stored locally on your iPhone.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-download-html" type="button" class="tap-btn py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          <span>Save HTML</span>
+        </button>
+        <button id="btn-copy-html" type="button" class="tap-btn py-2.5 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" class="lucide lucide-copy w-3.5 h-3.5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+          <span>Copy HTML</span>
+        </button>
+      </div>
+      <button id="btn-ok-install" type="button" class="tap-btn w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM CLEAR MODAL ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 shadow-2xl text-center">
+      <h3 class="text-base font-bold text-slate-900">Clear All Logged Meals?</h3>
+      <p class="text-xs text-slate-500">This removes your locally saved meal history from this device.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btn-cancel-clear" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button id="btn-confirm-clear" type="button" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 0. APPLE IPHONE PWA ICON & MANIFEST SETUP (100% Self-Contained)
+    // =========================================================================
+    function setupApplePWA() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 180;
+        iconCanvas.height = 180;
+        const ctx = iconCanvas.getContext('2d');
+        ctx.fillStyle = '#059669';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        // Viewfinder corners
+        [[36, 56, 36, 36, 56, 36], [124, 36, 144, 36, 144, 56], [36, 124, 36, 144, 56, 144], [124, 144, 144, 144, 144, 124]].forEach(([x1,y1,x2,y2,x3,y3]) => {
+          ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
+        });
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 58px Inter, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('M', 90, 94);
+
+        const iconUrl = iconCanvas.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        if (appleLink) appleLink.href = iconUrl;
+
+        const manifest = {
+          name: 'MacroLens — Local Macro & Protein Tracker',
+          short_name: 'MacroLens',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#059669',
+          icons: [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 1. EXPANDED GROUNDED GLOBAL FOOD MACRO DATABASE (76 Built-In Items)
+    //    Cuisines: Italian, Mexican, Indian, American
+    //    Sources:  Restaurant, Fast Food, Grocery, Homemade
+    // =========================================================================
+    const FOOD_DB = [
+      // --- FAST FOOD (19) ---
+      { id: 'ff-chipotle-chk', name: 'Chipotle Chicken Bowl (Brown Rice, Beans, Salsa)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 560, protein: 45, fiber: 11, carbs: 48, fat: 16, emoji: '🥗', colorRgb: [130, 145, 75] },
+      { id: 'ff-chipotle-stk', name: 'Chipotle Steak Bowl (White Rice, Fajita Veggies)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 350, protein: 42, fiber: 5, carbs: 29, fat: 13, emoji: '🥩', colorRgb: [135, 110, 80] },
+      { id: 'ff-cfa-nug8', name: 'Chick-fil-A Grilled Nuggets (8-ct)', cuisine: 'American', source: 'Fast Food', serving: '8 pieces', calories: 130, protein: 25, fiber: 0, carbs: 1, fat: 3, emoji: '🍗', colorRgb: [185, 125, 70] },
+      { id: 'ff-cfa-nug12', name: 'Chick-fil-A Grilled Nuggets (12-ct)', cuisine: 'American', source: 'Fast Food', serving: '12 pieces', calories: 200, protein: 38, fiber: 0, carbs: 2, fat: 4.5, emoji: '🍗', colorRgb: [185, 125, 70] },
+      { id: 'ff-cfa-sand', name: 'Chick-fil-A Chicken Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 440, protein: 28, fiber: 2, carbs: 41, fat: 18, emoji: '🍔', colorRgb: [200, 145, 85] },
+      { id: 'ff-cfa-grillsand', name: 'Chick-fil-A Grilled Chicken Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 380, protein: 28, fiber: 3, carbs: 44, fat: 12, emoji: '🥪', colorRgb: [180, 140, 85] },
+      { id: 'ff-cfa-wrap', name: 'Chick-fil-A Grilled Chicken Cool Wrap', cuisine: 'American', source: 'Fast Food', serving: '1 wrap', calories: 440, protein: 26, fiber: 13, carbs: 47, fat: 11, emoji: '🌯', colorRgb: [145, 165, 95] },
+      { id: 'ff-mcd-egg', name: "McDonald's Egg McMuffin", cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 310, protein: 17, fiber: 2, carbs: 30, fat: 13, emoji: '🍳', colorRgb: [215, 175, 95] },
+      { id: 'ff-mcd-bigmac', name: "McDonald's Big Mac", cuisine: 'American', source: 'Fast Food', serving: '1 burger', calories: 580, protein: 25, fiber: 3, carbs: 45, fat: 34, emoji: '🍔', colorRgb: [175, 125, 70] },
+      { id: 'ff-tb-power', name: 'Taco Bell Power Menu Bowl (Chicken, No Rice)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 380, protein: 27, fiber: 7.1, carbs: 24, fat: 18, emoji: '🥣', colorRgb: [140, 130, 75] },
+      { id: 'ff-tb-taco', name: 'Taco Bell Soft Taco w/ Chicken', cuisine: 'Mexican', source: 'Fast Food', serving: '1 taco', calories: 160, protein: 12, fiber: 2, carbs: 16, fat: 5, emoji: '🌮', colorRgb: [195, 165, 105] },
+      { id: 'ff-cava-bowl', name: 'Cava Greens & Grains Chicken Bowl', cuisine: 'American', source: 'Fast Food', serving: '1 bowl', calories: 677, protein: 35, fiber: 5, carbs: 41, fat: 45, emoji: '🥗', colorRgb: [110, 145, 70] },
+      { id: 'ff-bk-whopper', name: 'Burger King Whopper w/ Cheese', cuisine: 'American', source: 'Fast Food', serving: '1 burger', calories: 790, protein: 31, fiber: 3, carbs: 51, fat: 50, emoji: '🍔', colorRgb: [170, 115, 65] },
+      { id: 'ff-sbux-eggbites', name: 'Starbucks Egg White & Red Pepper Bites', cuisine: 'American', source: 'Fast Food', serving: '2 bites', calories: 170, protein: 13, fiber: 0, carbs: 11, fat: 8, emoji: '🥚', colorRgb: [230, 215, 185] },
+      { id: 'ff-sbux-turkey', name: 'Starbucks Turkey Bacon & Egg White Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 230, protein: 17, fiber: 2, carbs: 28, fat: 5, emoji: '🥪', colorRgb: [205, 185, 145] },
+      { id: 'ff-panera-goddess', name: 'Panera Green Goddess Cobb Salad w/ Chicken', cuisine: 'American', source: 'Fast Food', serving: '1 salad', calories: 480, protein: 31, fiber: 5, carbs: 24, fat: 28, emoji: '🥗', colorRgb: [105, 155, 75] },
+      { id: 'ff-panda-teriyaki', name: 'Panda Express Grilled Teriyaki Chicken (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 290, protein: 33, fiber: 1, carbs: 14, fat: 10, emoji: '🍗', colorRgb: [155, 105, 60] },
+      { id: 'ff-panda-steak', name: 'Panda Express Black Pepper Steak (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 210, protein: 25, fiber: 2, carbs: 11, fat: 10, emoji: '🥩', colorRgb: [120, 85, 65] },
+      { id: 'ff-panda-orange', name: 'Panda Express Orange Chicken (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 490, protein: 12, fiber: 1, carbs: 51, fat: 23, emoji: '🍊', colorRgb: [205, 125, 50] },
+
+      // --- INDIAN (22) ---
+      { id: 'in-butter-rest', name: 'Butter Chicken (Restaurant Gravy)', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (250g)', calories: 650, protein: 38, fiber: 4, carbs: 32, fat: 40, emoji: '🍛', colorRgb: [205, 95, 45] },
+      { id: 'in-butter-home', name: 'Butter Chicken (Homemade Measured)', cuisine: 'Indian', source: 'Homemade', serving: '150g', calories: 390, protein: 27, fiber: 3, carbs: 9, fat: 27, emoji: '🍛', colorRgb: [200, 100, 50] },
+      { id: 'in-tandoori', name: 'Tandoori Chicken', cuisine: 'Indian', source: 'Restaurant', serving: '150g', calories: 263, protein: 39, fiber: 1, carbs: 4.5, fat: 10.5, emoji: '🍗', colorRgb: [195, 75, 45] },
+      { id: 'in-biryani', name: 'Chicken Biryani', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (250g)', calories: 480, protein: 22, fiber: 3, carbs: 55, fat: 18, emoji: '🍚', colorRgb: [205, 160, 85] },
+      { id: 'in-chana', name: 'Chana Masala / Chole', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 195, protein: 10, fiber: 8, carbs: 28, fat: 4, emoji: '🥘', colorRgb: [165, 105, 55] },
+      { id: 'in-moong-dal', name: 'Moong Dal Tadka', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 145, protein: 9, fiber: 4.8, carbs: 18, fat: 3, emoji: '🥣', colorRgb: [210, 175, 60] },
+      { id: 'in-dal-makhani', name: 'Dal Makhani (Cream & Butter)', cuisine: 'Indian', source: 'Restaurant', serving: '1 katori (150g)', calories: 280, protein: 11, fiber: 5, carbs: 22, fat: 14, emoji: '🥘', colorRgb: [140, 80, 55] },
+      { id: 'in-paneer-tikka', name: 'Paneer Tikka (Grilled)', cuisine: 'Indian', source: 'Restaurant', serving: '100g', calories: 265, protein: 18, fiber: 1, carbs: 4, fat: 20, emoji: '🧀', colorRgb: [210, 130, 65] },
+      { id: 'in-paneer-butter', name: 'Paneer Butter Masala', cuisine: 'Indian', source: 'Restaurant', serving: '1 katori (150g)', calories: 380, protein: 14, fiber: 3, carbs: 14, fat: 30, emoji: '🍛', colorRgb: [215, 115, 55] },
+      { id: 'in-palak-paneer', name: 'Palak Paneer (Spinach & Paneer)', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 260, protein: 14, fiber: 4.5, carbs: 10, fat: 18, emoji: '🥬', colorRgb: [75, 125, 65] },
+      { id: 'in-rajma', name: 'Rajma Curry (Kidney Beans)', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 200, protein: 11, fiber: 7.5, carbs: 28, fat: 4, emoji: '🫘', colorRgb: [155, 65, 50] },
+      { id: 'in-roti', name: 'Whole Wheat Rotis (2 pcs)', cuisine: 'Indian', source: 'Homemade', serving: '2 rotis', calories: 170, protein: 6, fiber: 5.2, carbs: 34, fat: 1.5, emoji: '🫓', colorRgb: [195, 165, 120] },
+      { id: 'in-soya', name: 'Soya Chunks Curry', cuisine: 'Indian', source: 'Homemade', serving: '150g', calories: 172, protein: 26, fiber: 6, carbs: 12, fat: 2, emoji: '🍲', colorRgb: [175, 115, 65] },
+      { id: 'in-dosa', name: 'Masala Dosa (Restaurant)', cuisine: 'Indian', source: 'Restaurant', serving: '1 dosa', calories: 390, protein: 8, fiber: 4, carbs: 56, fat: 14, emoji: '🥞', colorRgb: [195, 155, 85] },
+      { id: 'in-idli-sambar', name: 'Idli (2 pcs) + Sambar Bowl', cuisine: 'Indian', source: 'Homemade', serving: '2 idlis + 1 katori', calories: 240, protein: 9, fiber: 5.5, carbs: 42, fat: 3, emoji: '🥟', colorRgb: [220, 210, 175] },
+      { id: 'in-poha', name: 'Vegetable Poha', cuisine: 'Indian', source: 'Homemade', serving: '1 plate', calories: 250, protein: 5, fiber: 3.5, carbs: 44, fat: 6, emoji: '🍚', colorRgb: [220, 200, 105] },
+      { id: 'in-aloo-paratha', name: 'Aloo Paratha (with Ghee)', cuisine: 'Indian', source: 'Homemade', serving: '1 paratha (100g)', calories: 300, protein: 7, fiber: 4, carbs: 38, fat: 13, emoji: '🫓', colorRgb: [190, 155, 95] },
+      { id: 'in-pav-bhaji', name: 'Pav Bhaji', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (300g)', calories: 480, protein: 11, fiber: 7, carbs: 64, fat: 19, emoji: '🍛', colorRgb: [200, 95, 50] },
+      { id: 'in-khichdi', name: 'Moong Dal Khichdi', cuisine: 'Indian', source: 'Homemade', serving: '1 bowl', calories: 210, protein: 9, fiber: 4, carbs: 35, fat: 4, emoji: '🥣', colorRgb: [205, 185, 110] },
+      { id: 'in-egg-curry', name: 'Indian Egg Curry (2 Eggs in Gravy)', cuisine: 'Indian', source: 'Homemade', serving: '2 eggs + gravy', calories: 280, protein: 14, fiber: 2.5, carbs: 10, fat: 21, emoji: '🥚', colorRgb: [195, 105, 55] },
+      { id: 'in-chilla', name: 'Moong Dal Chilla (2 pcs)', cuisine: 'Indian', source: 'Homemade', serving: '2 chillas', calories: 240, protein: 14, fiber: 7, carbs: 32, fat: 5, emoji: '🥞', colorRgb: [195, 175, 85] },
+      { id: 'in-roasted-chana', name: 'Roasted Chana (Chickpeas)', cuisine: 'Indian', source: 'Grocery', serving: '1 katori (40g)', calories: 145, protein: 8, fiber: 6, carbs: 22, fat: 2.5, emoji: '🥜', colorRgb: [185, 150, 85] },
+
+      // --- ITALIAN (13) ---
+      { id: 'it-margherita', name: 'Margherita Pizza (2 Slices)', cuisine: 'Italian', source: 'Restaurant', serving: '2 slices', calories: 510, protein: 22, fiber: 3.5, carbs: 48, fat: 25, emoji: '🍕', colorRgb: [210, 95, 55] },
+      { id: 'it-pepperoni', name: 'Pepperoni Pizza (2 Slices)', cuisine: 'Italian', source: 'Restaurant', serving: '2 slices', calories: 560, protein: 24, fiber: 3, carbs: 52, fat: 28, emoji: '🍕', colorRgb: [195, 75, 50] },
+      { id: 'it-bolognese', name: 'Spaghetti Bolognese', cuisine: 'Italian', source: 'Restaurant', serving: '1 bowl', calories: 810, protein: 39, fiber: 4, carbs: 89, fat: 33, emoji: '🍝', colorRgb: [190, 85, 55] },
+      { id: 'it-pomodoro', name: 'Spaghetti Pomodoro (Tomato & Basil)', cuisine: 'Italian', source: 'Restaurant', serving: '1 bowl', calories: 700, protein: 21, fiber: 5, carbs: 91, fat: 28, emoji: '🍝', colorRgb: [200, 85, 50] },
+      { id: 'it-lasagna', name: 'Lasagna Bolognese', cuisine: 'Italian', source: 'Restaurant', serving: '1 portion', calories: 1110, protein: 60, fiber: 6, carbs: 69, fat: 67, emoji: '🧀', colorRgb: [195, 105, 55] },
+      { id: 'it-chkparm-home', name: 'Chicken Parmesan (Light Homemade)', cuisine: 'Italian', source: 'Homemade', serving: '1 piece', calories: 320, protein: 28, fiber: 2, carbs: 12, fat: 10, emoji: '🍗', colorRgb: [190, 105, 60] },
+      { id: 'it-chkparm-rest', name: 'Chicken Parmesan (Restaurant)', cuisine: 'Italian', source: 'Restaurant', serving: '1 entree', calories: 880, protein: 43, fiber: 4, carbs: 81, fat: 37, emoji: '🍝', colorRgb: [195, 95, 55] },
+      { id: 'it-alfredo', name: 'Fettuccine Alfredo w/ Chicken', cuisine: 'Italian', source: 'Restaurant', serving: '1 entree', calories: 1280, protein: 65, fiber: 3, carbs: 88, fat: 75, emoji: '🍝', colorRgb: [225, 215, 185] },
+      { id: 'it-ww-pasta', name: 'Whole-Wheat Pasta & Turkey Bolognese', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 460, protein: 34, fiber: 7, carbs: 54, fat: 11, emoji: '🍝', colorRgb: [175, 90, 60] },
+      { id: 'it-caprese', name: 'Caprese Salad (Mozzarella & Olive Oil)', cuisine: 'Italian', source: 'Homemade', serving: '1 plate', calories: 290, protein: 16, fiber: 2, carbs: 6, fat: 22, emoji: '🍅', colorRgb: [165, 120, 85] },
+      { id: 'it-prosciutto-panini', name: 'Prosciutto Grilled Cheese Sandwich', cuisine: 'Italian', source: 'Restaurant', serving: '1 sandwich', calories: 730, protein: 42, fiber: 2, carbs: 51, fat: 38, emoji: '🥪', colorRgb: [200, 165, 110] },
+      { id: 'it-minestrone', name: 'Hearty Minestrone Bean Soup', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 210, protein: 9, fiber: 7, carbs: 34, fat: 4, emoji: '🥣', colorRgb: [180, 90, 50] },
+      { id: 'it-shrimp-risotto', name: 'Lemon Pea & Shrimp Risotto', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 430, protein: 28, fiber: 4, carbs: 54, fat: 10, emoji: '🍤', colorRgb: [205, 195, 130] },
+
+      // --- MEXICAN (11) ---
+      { id: 'mx-burrito-asada', name: 'Carne Asada Burrito (Large)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito (320g)', calories: 592, protein: 29.4, fiber: 9, carbs: 75.2, fat: 24, emoji: '🌯', colorRgb: [185, 150, 105] },
+      { id: 'mx-burrito-chk', name: 'Chicken Burrito (Regular)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito (361g)', calories: 520, protein: 33, fiber: 6, carbs: 63, fat: 15, emoji: '🌯', colorRgb: [190, 155, 110] },
+      { id: 'mx-tacos-asada', name: 'Carne Asada Tacos (2 Corn Tortillas)', cuisine: 'Mexican', source: 'Restaurant', serving: '2 tacos', calories: 280, protein: 16, fiber: 6, carbs: 28, fat: 12, emoji: '🌮', colorRgb: [165, 130, 80] },
+      { id: 'mx-tacos-chk', name: 'Chicken Tacos (2 Corn Tortillas)', cuisine: 'Mexican', source: 'Restaurant', serving: '2 tacos', calories: 280, protein: 18, fiber: 6, carbs: 30, fat: 10, emoji: '🌮', colorRgb: [185, 145, 85] },
+      { id: 'mx-quesadilla', name: 'Chicken Quesadilla (Regular)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 quesadilla', calories: 350, protein: 22, fiber: 3, carbs: 28, fat: 16, emoji: '🫓', colorRgb: [205, 165, 95] },
+      { id: 'mx-bean-burrito', name: 'Bean & Cheese Burrito', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito', calories: 550, protein: 20, fiber: 11, carbs: 66, fat: 27, emoji: '🌯', colorRgb: [190, 155, 110] },
+      { id: 'mx-fajitas-chk', name: 'Stovetop Chicken Fajitas (2 Tortillas)', cuisine: 'Mexican', source: 'Homemade', serving: '2 fajitas', calories: 550, protein: 49, fiber: 7, carbs: 57, fat: 11, emoji: '🌮', colorRgb: [180, 125, 70] },
+      { id: 'mx-home-bowl', name: 'Chicken & Black Bean Burrito Bowl', cuisine: 'Mexican', source: 'Homemade', serving: '1 bowl', calories: 540, protein: 42, fiber: 12, carbs: 54, fat: 15, emoji: '🥗', colorRgb: [120, 135, 75] },
+      { id: 'mx-black-beans', name: 'Black Beans Cooked', cuisine: 'Mexican', source: 'Grocery', serving: '1/2 cup (86g)', calories: 114, protein: 7.6, fiber: 7.5, carbs: 20, fat: 0.5, emoji: '🫘', colorRgb: [55, 50, 55] },
+      { id: 'mx-pinto-beans', name: 'Pinto Beans Cooked', cuisine: 'Mexican', source: 'Grocery', serving: '1/2 cup (86g)', calories: 122, protein: 7.7, fiber: 7.7, carbs: 22, fat: 0.6, emoji: '🫘', colorRgb: [145, 110, 85] },
+      { id: 'mx-guac-chips', name: 'Guacamole & Tortilla Chips', cuisine: 'Mexican', source: 'Restaurant', serving: '1 side', calories: 340, protein: 5, fiber: 7, carbs: 32, fat: 22, emoji: '🥑', colorRgb: [130, 165, 75] },
+
+      // --- AMERICAN & GROCERY STAPLES (11) ---
+      { id: 'us-chk-breast', name: 'Grilled Chicken Breast', cuisine: 'American', source: 'Grocery', serving: '100g cooked', calories: 166, protein: 31, fiber: 0, carbs: 0, fat: 3.6, emoji: '🍗', colorRgb: [205, 175, 135] },
+      { id: 'us-salmon', name: 'Baked Atlantic Salmon', cuisine: 'American', source: 'Grocery', serving: '150g cooked', calories: 312, protein: 30.6, fiber: 0, carbs: 0, fat: 20.1, emoji: '🐟', colorRgb: [215, 135, 105] },
+      { id: 'us-tuna', name: 'Light Tuna in Water (Drained)', cuisine: 'American', source: 'Grocery', serving: '3 oz (85g)', calories: 90, protein: 20, fiber: 0, carbs: 0, fat: 0.8, emoji: '🐟', colorRgb: [195, 175, 165] },
+      { id: 'us-greek-yogurt', name: 'Plain Nonfat Greek Yogurt', cuisine: 'American', source: 'Grocery', serving: '1 container (170g)', calories: 100, protein: 17, fiber: 0, carbs: 6, fat: 0, emoji: '🥛', colorRgb: [240, 240, 238] },
+      { id: 'us-cottage-cheese', name: '2% Cottage Cheese + Raspberries', cuisine: 'American', source: 'Grocery', serving: '1 cup + 1/2 cup', calories: 215, protein: 24.4, fiber: 4, carbs: 14, fat: 5, emoji: '🥣', colorRgb: [235, 225, 228] },
+      { id: 'us-yogurt-bowl', name: 'Greek Yogurt + Raspberries + Almonds', cuisine: 'American', source: 'Homemade', serving: '1 bowl', calories: 270, protein: 22, fiber: 9, carbs: 22, fat: 9, emoji: '🍓', colorRgb: [220, 165, 175] },
+      { id: 'us-eggs-toast', name: '3 Eggs & Spinach w/ 2 Whole-Wheat Toast', cuisine: 'American', source: 'Homemade', serving: '1 plate', calories: 420, protein: 26, fiber: 5, carbs: 30, fat: 21, emoji: '🍳', colorRgb: [205, 175, 90] },
+      { id: 'us-whey', name: 'Whey Protein Shake', cuisine: 'American', source: 'Grocery', serving: '1 scoop', calories: 120, protein: 24, fiber: 1, carbs: 3, fat: 1.5, emoji: '🥤', colorRgb: [165, 130, 105] },
+      { id: 'us-oats', name: 'Rolled Oats w/ Chia & Berries', cuisine: 'American', source: 'Homemade', serving: '1 bowl', calories: 310, protein: 11, fiber: 10, carbs: 50, fat: 7, emoji: '🥣', colorRgb: [195, 175, 155] },
+      { id: 'us-lentils', name: 'Cooked Lentils', cuisine: 'American', source: 'Grocery', serving: '1/2 cup (99g)', calories: 115, protein: 9, fiber: 7.8, carbs: 20, fat: 0.4, emoji: '🫘', colorRgb: [135, 110, 75] },
+      { id: 'us-almonds', name: 'Roasted Almonds', cuisine: 'American', source: 'Grocery', serving: '1 oz (23 almonds)', calories: 164, protein: 6, fiber: 3.5, carbs: 6, fat: 14, emoji: '🥜', colorRgb: [165, 125, 85] }
+    ];
+
+    const DEFAULT_QUICK_IDS = ['ff-chipotle-chk', 'us-yogurt-bowl', 'us-eggs-toast', 'in-butter-home', 'us-chk-breast', 'us-whey', 'in-chana', 'it-margherita'];
+
+    // =========================================================================
+    // 2. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'macrolens_local_v2';
+    let memoryFallback = null;
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function dateOffsetStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function buildDemoHistory() {
+      const pattern = [142, 158, 128, 164, 151, 135, 172, 148, 155, 119, 160, 145, 152, 168, 139, 154, 147, 161, 133, 150, 159, 144, 166, 153, 140, 157, 162, 146, 155, 149];
+      const fiberPattern = [28, 32, 24, 34, 30, 26, 35, 29, 31, 22, 33, 27, 30, 34, 26, 31, 29, 32, 25, 30, 33, 28, 35, 31, 27, 32, 33, 29, 31, 30];
+      const history = {};
+      for (let i = 1; i <= 30; i++) {
+        history[dateOffsetStr(i)] = {
+          protein: pattern[(i - 1) % pattern.length],
+          fiber: fiberPattern[(i - 1) % fiberPattern.length]
+        };
+      }
+      const monthly = [132, 138, 141, 145, 149, 152, 148, 154, 151, 156, 153, 155];
+      return { daily: history, monthly };
+    }
+
+    const DEMO_HISTORY = buildDemoHistory();
+
+    let state = {
+      activeTab: 'today',
+      goals: { protein: 150, fiber: 30, calories: 2200, carbs: 220, fat: 70 },
+      logs: [],
+      favorites: [...DEFAULT_QUICK_IDS],
+      customFoods: [],
+      demoHistoryEnabled: true,
+      dbFilters: { cuisine: 'All', source: 'All', highProtein: false, highFiber: false, sort: 'default', search: '' },
+      dashRange: 'day',
+      snapState: { analyzedRgb: null, cuisineFilter: 'All' },
+      sheetFoodId: null,
+      sheetPortion: 1,
+      sheetMeal: 'Lunch',
+      customDraft: { cuisine: 'American', protein: 25, fiber: 4, calories: 350 }
+    };
+
+    function getAllFoods() {
+      return [...state.customFoods, ...FOOD_DB];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('macrolens_local_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.goals) state.goals = { ...state.goals, ...parsed.goals };
+            if (Array.isArray(parsed.logs)) state.logs = parsed.logs;
+            if (Array.isArray(parsed.favorites) && parsed.favorites.length) state.favorites = parsed.favorites;
+            if (Array.isArray(parsed.customFoods)) state.customFoods = parsed.customFoods;
+            if (typeof parsed.demoHistoryEnabled === 'boolean') state.demoHistoryEnabled = parsed.demoHistoryEnabled;
+          }
+        }
+      } catch (e) {
+        if (memoryFallback) state = memoryFallback;
+      }
+    }
+
+    function saveState() {
+      const payload = {
+        goals: state.goals,
+        logs: state.logs,
+        favorites: state.favorites,
+        customFoods: state.customFoods,
+        demoHistoryEnabled: state.demoHistoryEnabled
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        memoryFallback = JSON.parse(JSON.stringify(state));
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS & TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied full app HTML!');
+      } catch (e) {
+        showToast('Copy failed — select from source');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function round1(n) {
+      return Math.round(n * 10) / 10;
+    }
+
+    function getDefaultMealForHour() {
+      const h = new Date().getHours();
+      if (h < 11) return 'Breakfast';
+      if (h < 15) return 'Lunch';
+      if (h < 21) return 'Dinner';
+      return 'Snack';
+    }
+
+    function getTodayLogs() {
+      const today = getTodayStr();
+      return state.logs.filter(l => l.date === today);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['today', 'snap', 'database', 'dashboard'].forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-emerald-600', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
+      if (tabName !== 'snap') stopLiveCamera();
+      if (tabName === 'today') renderToday();
+      if (tabName === 'database') renderDatabase();
+      if (tabName === 'dashboard') renderDashboard();
+    }
+
+    // =========================================================================
+    // 5. TODAY VIEW RENDERING
+    // =========================================================================
+    function renderToday() {
+      const todayDate = new Date();
+      document.getElementById('today-date-label').textContent = todayDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const allFoods = getAllFoods();
+      document.getElementById('btn-browse-all').textContent = `Browse all ${allFoods.length} →`;
+
+      const todayLogs = getTodayLogs();
+      const totals = todayLogs.reduce((acc, item) => {
+        acc.calories += item.calories;
+        acc.protein += item.protein;
+        acc.fiber += item.fiber;
+        acc.carbs += item.carbs;
+        acc.fat += item.fat;
+        return acc;
+      }, { calories: 0, protein: 0, fiber: 0, carbs: 0, fat: 0 });
+
+      const pGoal = Math.max(1, state.goals.protein);
+      const fGoal = Math.max(1, state.goals.fiber);
+      const pPct = Math.min(100, Math.round((totals.protein / pGoal) * 100));
+      const fPct = Math.min(100, Math.round((totals.fiber / fGoal) * 100));
+
+      document.getElementById('today-protein-val').textContent = `${round1(totals.protein)}g`;
+      document.getElementById('today-protein-goal').textContent = `/ ${pGoal}g`;
+      document.getElementById('today-protein-pct').textContent = `${pPct}%`;
+      document.getElementById('today-protein-bar').style.width = `${pPct}%`;
+      const pRem = Math.max(0, round1(pGoal - totals.protein));
+      document.getElementById('today-protein-rem').textContent = pRem === 0 ? 'Goal reached!' : `${pRem}g left today`;
+
+      document.getElementById('today-fiber-val').textContent = `${round1(totals.fiber)}g`;
+      document.getElementById('today-fiber-goal').textContent = `/ ${fGoal}g`;
+      document.getElementById('today-fiber-pct').textContent = `${fPct}%`;
+      document.getElementById('today-fiber-bar').style.width = `${fPct}%`;
+      const fRem = Math.max(0, round1(fGoal - totals.fiber));
+      document.getElementById('today-fiber-rem').textContent = fRem === 0 ? 'Goal reached!' : `${fRem}g left today`;
+
+      document.getElementById('today-cal-val').textContent = Math.round(totals.calories).toLocaleString();
+      document.getElementById('today-cal-goal').textContent = `of ${state.goals.calories.toLocaleString()}`;
+      document.getElementById('today-carbs-val').textContent = `${round1(totals.carbs)}g`;
+      document.getElementById('today-carbs-goal').textContent = `of ${state.goals.carbs}g`;
+      document.getElementById('today-fat-val').textContent = `${round1(totals.fat)}g`;
+      document.getElementById('today-fat-goal').textContent = `of ${state.goals.fat}g`;
+
+      // Quick Add Chips from Favorites
+      const quickContainer = document.getElementById('quick-add-chips');
+      const favIds = state.favorites.length ? state.favorites : DEFAULT_QUICK_IDS;
+      quickContainer.innerHTML = favIds.map(id => {
+        const f = allFoods.find(x => x.id === id);
+        if (!f) return '';
+        return `
+          <button type="button" data-food-id="${f.id}" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">${f.emoji}</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">${f.name}</p>
+              <p class="text-[10px] font-semibold text-emerald-600">${f.protein}g P · ${f.fiber}g Fb</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      quickContainer.querySelectorAll('.quick-food-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+
+      // Today's Meal List
+      document.getElementById('today-meal-count').textContent = `${todayLogs.length} ${todayLogs.length === 1 ? 'item' : 'items'}`;
+      const logList = document.getElementById('today-log-list');
+      if (todayLogs.length === 0) {
+        logList.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-200 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700">No meals logged yet today</p>
+            <p class="text-xs text-slate-400">Tap a Quick Add chip above, snap a food photo, or pick from the ${allFoods.length}-item database.</p>
+          </div>
+        `;
+        return;
+      }
+
+      logList.innerHTML = todayLogs.slice().reverse().map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.meal}</span>
+              <span class="text-[10px] font-medium text-slate-400">${item.portion}x</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 truncate mt-1">${item.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              <span class="font-bold text-emerald-600">${item.protein}g P</span> ·
+              <span class="font-semibold text-amber-600">${item.fiber}g Fb</span> ·
+              ${Math.round(item.calories)} kcal
+            </p>
+          </div>
+          <button type="button" data-del-id="${item.id}" class="del-log-btn tap-btn p-2 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      logList.querySelectorAll('.del-log-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.logs = state.logs.filter(l => l.id !== btn.dataset.delId);
+          saveState();
+          renderToday();
+          showToast('Removed meal');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. LOG MEAL BOTTOM SHEET
+    // =========================================================================
+    function openLogSheet(foodId) {
+      const food = getAllFoods().find(f => f.id === foodId);
+      if (!food) return;
+      state.sheetFoodId = foodId;
+      state.sheetPortion = 1;
+      state.sheetMeal = getDefaultMealForHour();
+
+      document.getElementById('sheet-emoji').textContent = food.emoji;
+      document.getElementById('sheet-title').textContent = food.name;
+      document.getElementById('sheet-meta').textContent = `${food.cuisine} · ${food.source} · ${food.serving}`;
+      updateSheetPreview();
+      document.getElementById('log-sheet-backdrop').classList.remove('hidden');
+    }
+
+    function updateSheetPreview() {
+      const food = getAllFoods().find(f => f.id === state.sheetFoodId);
+      if (!food) return;
+      const p = state.sheetPortion;
+      document.getElementById('sheet-cal').textContent = Math.round(food.calories * p);
+      document.getElementById('sheet-protein').textContent = `${round1(food.protein * p)}g`;
+      document.getElementById('sheet-fiber').textContent = `${round1(food.fiber * p)}g`;
+      document.getElementById('sheet-carbs').textContent = `${round1(food.carbs * p)}g`;
+      document.getElementById('sheet-fat').textContent = `${round1(food.fat * p)}g`;
+
+      document.querySelectorAll('.portion-pill').forEach(btn => {
+        const active = parseFloat(btn.dataset.portion) === p;
+        btn.className = active
+          ? 'portion-pill py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white'
+          : 'portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+      });
+      document.querySelectorAll('.meal-pill').forEach(btn => {
+        const active = btn.dataset.meal === state.sheetMeal;
+        btn.className = active
+          ? 'meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white'
+          : 'meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700';
+      });
+    }
+
+    function closeLogSheet() {
+      document.getElementById('log-sheet-backdrop').classList.add('hidden');
+      state.sheetFoodId = null;
+    }
+
+    function confirmLogSheet() {
+      const food = getAllFoods().find(f => f.id === state.sheetFoodId);
+      if (!food) return;
+      const mult = state.sheetPortion;
+      const entry = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: getTodayStr(),
+        meal: state.sheetMeal,
+        foodId: food.id,
+        name: food.name,
+        cuisine: food.cuisine,
+        source: food.source,
+        portion: mult,
+        calories: Math.round(food.calories * mult),
+        protein: round1(food.protein * mult),
+        fiber: round1(food.fiber * mult),
+        carbs: round1(food.carbs * mult),
+        fat: round1(food.fat * mult)
+      };
+      state.logs.push(entry);
+      saveState();
+      closeLogSheet();
+      showToast(`Logged +${entry.protein}g protein`);
+      if (state.activeTab !== 'today') switchTab('today');
+      else renderToday();
+    }
+
+    // =========================================================================
+    // 7. DATABASE VIEW (With Favorites Pinning & Macro Sorting)
+    // =========================================================================
+    function toggleFavorite(foodId) {
+      const idx = state.favorites.indexOf(foodId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Quick Add');
+      } else {
+        state.favorites.unshift(foodId);
+        showToast('Pinned to Quick Add');
+      }
+      saveState();
+      renderDatabase();
+    }
+
+    function renderDatabase() {
+      const { cuisine, source, highProtein, highFiber, sort, search } = state.dbFilters;
+      const q = search.trim().toLowerCase();
+
+      let filtered = getAllFoods().filter(f => {
+        if (cuisine !== 'All' && f.cuisine !== cuisine) return false;
+        if (source !== 'All' && f.source !== source) return false;
+        if (highProtein && f.protein < 25) return false;
+        if (highFiber && f.fiber < 5) return false;
+        if (q && !f.name.toLowerCase().includes(q) && !f.cuisine.toLowerCase().includes(q) && !f.source.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'protein') filtered = filtered.slice().sort((a, b) => b.protein - a.protein);
+      if (sort === 'fiber') filtered = filtered.slice().sort((a, b) => b.fiber - a.fiber);
+
+      document.getElementById('db-count-label').textContent = `${filtered.length} ${filtered.length === 1 ? 'food' : 'foods'}`;
+      const list = document.getElementById('db-food-list');
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-100">No foods match those filters. Tap "All Cuisines" or "All Sources" to reset.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(f => {
+        const isFav = state.favorites.includes(f.id);
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 hover:border-emerald-300 shadow-sm flex items-center justify-between gap-2">
+            <button type="button" data-fav-id="${f.id}" class="fav-toggle-btn tap-btn p-2 rounded-xl ${isFav ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-400'} shrink-0" title="Pin to Quick Add">
+              <span class="text-sm">${isFav ? '★' : '☆'}</span>
+            </button>
+            <button type="button" data-food-id="${f.id}" class="db-item-btn tap-btn flex-1 min-w-0 text-left flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xl shrink-0">${f.emoji}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${f.name}</p>
+                  <p class="text-[11px] text-slate-400">${f.cuisine} · ${f.source} · ${f.serving}</p>
+                  <div class="flex items-center gap-2 mt-0.5 text-xs">
+                    <span class="font-bold text-emerald-600">${f.protein}g P</span>
+                    <span class="font-semibold text-amber-600">${f.fiber}g Fb</span>
+                    <span class="text-slate-400">${f.calories} kcal</span>
+                  </div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">+ Log</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.db-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+      list.querySelectorAll('.fav-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.favId));
+      });
+    }
+
+    // =========================================================================
+    // 8. SNAP FOOD: PHONE CAMERA & ON-DEVICE IMAGE MACRO ANALYZER
+    // =========================================================================
+    let activeStream = null;
+
+    function stopLiveCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      const video = document.getElementById('live-video');
+      video.classList.add('hidden');
+      document.getElementById('btn-capture-frame').classList.add('hidden');
+      document.getElementById('live-cam-label').textContent = 'Live Camera';
+    }
+
+    async function toggleLiveCamera() {
+      const video = document.getElementById('live-video');
+      if (activeStream) {
+        stopLiveCamera();
+        document.getElementById('snap-placeholder').classList.remove('hidden');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Use "Take / Pick Photo" on this device');
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = activeStream;
+        video.classList.remove('hidden');
+        document.getElementById('snap-preview-img').classList.add('hidden');
+        document.getElementById('snap-placeholder').classList.add('hidden');
+        document.getElementById('btn-capture-frame').classList.remove('hidden');
+        document.getElementById('live-cam-label').textContent = 'Stop Cam';
+      } catch (err) {
+        showToast('Camera blocked — tap "Take / Pick Photo"');
+      }
+    }
+
+    function captureLiveFrame() {
+      const video = document.getElementById('live-video');
+      if (!video || !video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      stopLiveCamera();
+      displayAndAnalyzeImage(dataUrl);
+    }
+
+    function generateSampleFoodImage(type) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, 360, 240);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(180, 120, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      if (type === 'indian') {
+        ctx.fillStyle = '#cd5f2d';
+        ctx.beginPath(); ctx.arc(170, 125, 62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e07a3c';
+        ctx.beginPath(); ctx.arc(155, 115, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f3d9b1';
+        ctx.beginPath(); ctx.ellipse(230, 110, 28, 18, 0.4, 0, Math.PI * 2); ctx.fill();
+      } else if (type === 'mexican') {
+        ctx.fillStyle = '#7c9448';
+        ctx.beginPath(); ctx.arc(180, 120, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#473c38';
+        ctx.beginPath(); ctx.arc(155, 115, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d97736';
+        ctx.beginPath(); ctx.arc(205, 130, 22, 0, Math.PI * 2); ctx.fill();
+      } else if (type === 'italian') {
+        ctx.fillStyle = '#d9a45b';
+        ctx.beginPath(); ctx.arc(180, 120, 74, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cc4b37';
+        ctx.beginPath(); ctx.arc(180, 120, 60, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8f5ee';
+        [[-22,-15],[20,-18],[0,22],[-18,18],[24,14]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.arc(180 + dx, 120 + dy, 12, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        ctx.fillStyle = '#d98768';
+        ctx.beginPath(); ctx.roundRect(120, 92, 115, 55, 14); ctx.fill();
+        ctx.fillStyle = '#5f8d4e';
+        ctx.beginPath(); ctx.arc(150, 160, 24, 0, Math.PI * 2); ctx.fill();
+      }
+      return canvas.toDataURL('image/png');
+    }
+
+    function displayAndAnalyzeImage(srcUrl) {
+      const img = document.getElementById('snap-preview-img');
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 48;
+        c.height = 48;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 48, 48);
+        const data = ctx.getImageData(8, 8, 32, 32).data;
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 242 && data[i + 1] > 242 && data[i + 2] > 242) continue;
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+        if (count === 0) count = 1;
+        state.snapState.analyzedRgb = [Math.round(r / count), Math.round(g / count), Math.round(b / count)];
+        renderSnapMatches();
+      };
+      img.src = srcUrl;
+      img.classList.remove('hidden');
+      document.getElementById('snap-placeholder').classList.add('hidden');
+      document.getElementById('live-video').classList.add('hidden');
+    }
+
+    function renderSnapMatches() {
+      const rgb = state.snapState.analyzedRgb;
+      if (!rgb) return;
+      document.getElementById('snap-results-panel').classList.remove('hidden');
+      document.getElementById('snap-color-summary').textContent = `Visual profile RGB(${rgb[0]}, ${rgb[1]}, ${rgb[2]}) matched locally`;
+
+      const cuisine = state.snapState.cuisineFilter;
+      const pool = getAllFoods().filter(f => cuisine === 'All' || f.cuisine === cuisine);
+
+      const scored = pool.map(f => {
+        const dr = f.colorRgb[0] - rgb[0];
+        const dg = f.colorRgb[1] - rgb[1];
+        const db = f.colorRgb[2] - rgb[2];
+        const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+        const conf = Math.max(52, Math.min(98, Math.round(100 - dist * 0.28)));
+        return { ...f, dist, conf };
+      }).sort((a, b) => a.dist - b.dist).slice(0, 4);
+
+      const list = document.getElementById('snap-matches-list');
+      list.innerHTML = scored.map((f, idx) => `
+        <button type="button" data-food-id="${f.id}" class="snap-match-btn tap-btn w-full text-left bg-white rounded-2xl p-3.5 border ${idx === 0 ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-slate-100'} shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-11 h-11 rounded-xl bg-slate-50 flex items-center justify-center text-2xl shrink-0">${f.emoji}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${idx === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${f.conf}% match</span>
+                <span class="text-[10px] text-slate-400">${f.cuisine} · ${f.source}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate mt-0.5">${f.name}</p>
+              <p class="text-xs text-slate-500 mt-0.5">
+                <span class="font-bold text-emerald-600">${f.protein}g P</span> ·
+                <span class="font-semibold text-amber-600">${f.fiber}g Fb</span> ·
+                ${f.calories} kcal
+              </p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">Log</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.snap-match-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+    }
+
+    // =========================================================================
+    // 9. DASHBOARD (DAY, 5-DAY, WEEK, MONTH, YEAR VIEWS)
+    // =========================================================================
+    let proteinChart = null;
+
+    function getDayTotals(dateStr) {
+      if (dateStr === getTodayStr()) {
+        return getTodayLogs().reduce((acc, l) => {
+          acc.protein += l.protein;
+          acc.fiber += l.fiber;
+          return acc;
+        }, { protein: 0, fiber: 0 });
+      }
+      const realLogs = state.logs.filter(l => l.date === dateStr);
+      if (realLogs.length > 0) {
+        return realLogs.reduce((acc, l) => {
+          acc.protein += l.protein;
+          acc.fiber += l.fiber;
+          return acc;
+        }, { protein: 0, fiber: 0 });
+      }
+      if (state.demoHistoryEnabled && DEMO_HISTORY.daily[dateStr]) {
+        return DEMO_HISTORY.daily[dateStr];
+      }
+      return { protein: 0, fiber: 0 };
+    }
+
+    function renderDashboard() {
+      const range = state.dashRange;
+      const goalP = Math.max(1, state.goals.protein);
+
+      document.querySelectorAll('.dash-range-btn').forEach(btn => {
+        const active = btn.dataset.range === range;
+        btn.className = active
+          ? 'dash-range-btn py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm'
+          : 'dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600';
+      });
+
+      const demoBtn = document.getElementById('btn-toggle-demo');
+      demoBtn.textContent = `Demo History: ${state.demoHistoryEnabled ? 'ON' : 'OFF'}`;
+      demoBtn.className = state.demoHistoryEnabled
+        ? 'tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
+        : 'tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+
+      document.getElementById('goal-display-protein').textContent = `${state.goals.protein}g`;
+      document.getElementById('goal-display-fiber').textContent = `${state.goals.fiber}g`;
+      document.getElementById('goal-display-calories').textContent = state.goals.calories;
+      document.getElementById('chart-target-badge').textContent = `Goal: ${goalP}g/day`;
+
+      let labels = [];
+      let proteinData = [];
+      let fiberData = [];
+      let chartType = 'bar';
+      let chartTitle = "Today's Protein by Meal";
+      let avgLabel = 'Today Protein';
+      let avgP = 0;
+      let avgFb = 0;
+      let hitPct = 0;
+
+      if (range === 'day') {
+        const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+        const todayLogs = getTodayLogs();
+        labels = meals;
+        proteinData = meals.map(m => round1(todayLogs.filter(l => l.meal === m).reduce((s, l) => s + l.protein, 0)));
+        fiberData = meals.map(m => round1(todayLogs.filter(l => l.meal === m).reduce((s, l) => s + l.fiber, 0)));
+        avgP = round1(proteinData.reduce((a, b) => a + b, 0));
+        avgFb = round1(fiberData.reduce((a, b) => a + b, 0));
+        hitPct = Math.min(100, Math.round((avgP / goalP) * 100));
+      } else if (range === '5day' || range === 'week') {
+        const days = range === '5day' ? 5 : 7;
+        chartTitle = range === '5day' ? '5-Day Daily Protein Intake' : '7-Day Daily Protein Intake';
+        avgLabel = `${days}-Day Avg`;
+        for (let i = days - 1; i >= 0; i--) {
+          const ds = dateOffsetStr(i);
+          const dObj = new Date();
+          dObj.setDate(dObj.getDate() - i);
+          labels.push(i === 0 ? 'Today' : dObj.toLocaleDateString('en-US', { weekday: 'short' }));
+          const t = getDayTotals(ds);
+          proteinData.push(round1(t.protein));
+          fiberData.push(round1(t.fiber));
+        }
+        avgP = Math.round(proteinData.reduce((a, b) => a + b, 0) / days);
+        avgFb = Math.round(fiberData.reduce((a, b) => a + b, 0) / days);
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / days) * 100);
+      } else if (range === 'month') {
+        chartType = 'line';
+        chartTitle = '30-Day Daily Protein Trend';
+        avgLabel = '30-Day Avg';
+        for (let i = 29; i >= 0; i--) {
+          const ds = dateOffsetStr(i);
+          const dObj = new Date();
+          dObj.setDate(dObj.getDate() - i);
+          labels.push(i === 0 ? 'Today' : `${dObj.getMonth() + 1}/${dObj.getDate()}`);
+          const t = getDayTotals(ds);
+          proteinData.push(round1(t.protein));
+          fiberData.push(round1(t.fiber));
+        }
+        avgP = Math.round(proteinData.reduce((a, b) => a + b, 0) / 30);
+        avgFb = Math.round(fiberData.reduce((a, b) => a + b, 0) / 30);
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / 30) * 100);
+      } else if (range === 'year') {
+        chartTitle = 'Yearly Monthly Avg Protein';
+        avgLabel = 'Year Avg';
+        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const curMonth = new Date().getMonth();
+        const todayTotals = getDayTotals(getTodayStr());
+        proteinData = labels.map((_, idx) => {
+          if (idx === curMonth && todayTotals.protein > 0 && !state.demoHistoryEnabled) return round1(todayTotals.protein);
+          return state.demoHistoryEnabled ? DEMO_HISTORY.monthly[idx] : (idx === curMonth ? round1(todayTotals.protein) : 0);
+        });
+        fiberData = labels.map(() => state.demoHistoryEnabled ? 29 : round1(todayTotals.fiber));
+        const activeMonths = proteinData.filter(v => v > 0);
+        avgP = activeMonths.length ? Math.round(activeMonths.reduce((a, b) => a + b, 0) / activeMonths.length) : 0;
+        avgFb = activeMonths.length ? Math.round(fiberData.reduce((a, b) => a + b, 0) / fiberData.length) : 0;
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / 12) * 100);
+      }
+
+      document.getElementById('chart-title').textContent = chartTitle;
+      document.getElementById('kpi-avg-label').textContent = avgLabel;
+      document.getElementById('kpi-avg-protein').textContent = `${avgP}g`;
+      document.getElementById('kpi-avg-fiber').textContent = `${avgFb}g`;
+      document.getElementById('kpi-goal-hit').textContent = `${hitPct}%`;
+
+      const ctx = document.getElementById('protein-chart').getContext('2d');
+      if (proteinChart) proteinChart.destroy();
+
+      const targetLine = range === 'day' ? null : labels.map(() => goalP);
+      const datasets = [
+        {
+          label: 'Protein (g)',
+          data: proteinData,
+          backgroundColor: chartType === 'line' ? 'rgba(16, 185, 129, 0.14)' : '#10b981',
+          borderColor: '#059669',
+          borderWidth: chartType === 'line' ? 2.5 : 0,
+          borderRadius: 6,
+          fill: chartType === 'line',
+          tension: 0.35,
+          pointRadius: chartType === 'line' ? 2 : 0
+        },
+        {
+          label: 'Fiber (g)',
+          data: fiberData,
+          backgroundColor: '#f59e0b',
+          borderColor: '#d97706',
+          borderWidth: chartType === 'line' ? 2 : 0,
+          borderRadius: 6,
+          tension: 0.35,
+          pointRadius: 0
+        }
+      ];
+
+      if (targetLine) {
+        datasets.push({
+          label: 'Protein Goal',
+          data: targetLine,
+          type: 'line',
+          borderColor: '#0f172a',
+          borderDash: [5, 5],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false
+        });
+      }
+
+      proteinChart = new Chart(ctx, {
+        type: chartType,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { boxWidth: 10, font: { size: 11, family: 'Inter' } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 }, maxTicksLimit: 8 }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. CUSTOM FOOD SHEET
+    // =========================================================================
+    function updateCustomSheet() {
+      document.getElementById('cval-protein').textContent = `${state.customDraft.protein}g`;
+      document.getElementById('cval-fiber').textContent = `${state.customDraft.fiber}g`;
+      document.getElementById('cval-calories').textContent = state.customDraft.calories;
+      document.querySelectorAll('.custom-cuisine-btn').forEach(b => {
+        const active = b.dataset.ccuisine === state.customDraft.cuisine;
+        b.className = active
+          ? 'custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+          : 'custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0';
+      });
+    }
+
+    // =========================================================================
+    // 11. EVENT WIRING & INIT
+    // =========================================================================
+    function init() {
+      setupApplePWA();
+      loadState();
+      if (window.lucide) lucide.createIcons();
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-go-snap').addEventListener('click', () => switchTab('snap'));
+      document.getElementById('btn-browse-all').addEventListener('click', () => switchTab('database'));
+
+      // Sheet Controls
+      document.getElementById('btn-close-sheet').addEventListener('click', closeLogSheet);
+      document.getElementById('log-sheet-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'log-sheet-backdrop') closeLogSheet();
+      });
+      document.querySelectorAll('.portion-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sheetPortion = parseFloat(btn.dataset.portion);
+          updateSheetPreview();
+        });
+      });
+      document.querySelectorAll('.meal-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sheetMeal = btn.dataset.meal;
+          updateSheetPreview();
+        });
+      });
+      document.getElementById('btn-confirm-log').addEventListener('click', confirmLogSheet);
+
+      // Custom Food Controls
+      document.getElementById('btn-open-custom').addEventListener('click', () => {
+        updateCustomSheet();
+        document.getElementById('custom-sheet-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-custom').addEventListener('click', () => {
+        document.getElementById('custom-sheet-backdrop').classList.add('hidden');
+      });
+      document.querySelectorAll('.custom-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.customDraft.cuisine = btn.dataset.ccuisine;
+          updateCustomSheet();
+        });
+      });
+      document.querySelectorAll('.custom-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.cmacro;
+          const d = parseInt(btn.dataset.cdelta, 10);
+          state.customDraft[k] = Math.max(0, state.customDraft[k] + d);
+          updateCustomSheet();
+        });
+      });
+      document.getElementById('btn-save-custom').addEventListener('click', () => {
+        const nameInput = document.getElementById('custom-name-input').value.trim();
+        const name = nameInput || `Custom ${state.customDraft.cuisine} Meal #${state.customFoods.length + 1}`;
+        const newFood = {
+          id: 'custom_' + Date.now(),
+          name,
+          cuisine: state.customDraft.cuisine,
+          source: 'Homemade',
+          serving: '1 serving',
+          calories: state.customDraft.calories,
+          protein: state.customDraft.protein,
+          fiber: state.customDraft.fiber,
+          carbs: Math.max(0, Math.round((state.customDraft.calories - state.customDraft.protein * 4) / 8)),
+          fat: Math.max(0, Math.round((state.customDraft.calories - state.customDraft.protein * 4) / 18)),
+          emoji: '✨',
+          colorRgb: [160, 140, 110]
+        };
+        state.customFoods.unshift(newFood);
+        state.favorites.unshift(newFood.id);
+        saveState();
+        document.getElementById('custom-name-input').value = '';
+        document.getElementById('custom-sheet-backdrop').classList.add('hidden');
+        openLogSheet(newFood.id);
+        showToast('Saved custom food');
+      });
+
+      // Snap Food Controls
+      document.getElementById('btn-open-phone-camera').addEventListener('click', () => {
+        document.getElementById('camera-file-input').click();
+      });
+      document.getElementById('camera-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => displayAndAnalyzeImage(ev.target.result);
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('btn-toggle-live-cam').addEventListener('click', toggleLiveCamera);
+      document.getElementById('btn-capture-frame').addEventListener('click', captureLiveFrame);
+
+      document.querySelectorAll('.sample-snap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopLiveCamera();
+          displayAndAnalyzeImage(generateSampleFoodImage(btn.dataset.sample));
+        });
+      });
+
+      document.querySelectorAll('.snap-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.snapState.cuisineFilter = btn.dataset.snapCuisine;
+          document.querySelectorAll('.snap-cuisine-btn').forEach(b => {
+            const active = b.dataset.snapCuisine === state.snapState.cuisineFilter;
+            b.className = active
+              ? 'snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderSnapMatches();
+        });
+      });
+
+      // Database Filter & Sort Controls
+      document.querySelectorAll('.db-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dbFilters.cuisine = btn.dataset.cuisine;
+          document.querySelectorAll('.db-cuisine-btn').forEach(b => {
+            const active = b.dataset.cuisine === state.dbFilters.cuisine;
+            b.className = active
+              ? 'db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.querySelectorAll('.db-source-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dbFilters.source = btn.dataset.source;
+          document.querySelectorAll('.db-source-btn').forEach(b => {
+            const active = b.dataset.source === state.dbFilters.source;
+            b.className = active
+              ? 'db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shrink-0'
+              : 'db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.getElementById('toggle-high-protein').addEventListener('click', e => {
+        state.dbFilters.highProtein = !state.dbFilters.highProtein;
+        e.currentTarget.className = state.dbFilters.highProtein
+          ? 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shrink-0'
+          : 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+        renderDatabase();
+      });
+
+      document.getElementById('toggle-high-fiber').addEventListener('click', e => {
+        state.dbFilters.highFiber = !state.dbFilters.highFiber;
+        e.currentTarget.className = state.dbFilters.highFiber
+          ? 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-white shrink-0'
+          : 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+        renderDatabase();
+      });
+
+      document.querySelectorAll('.db-sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetSort = btn.dataset.sort;
+          state.dbFilters.sort = state.dbFilters.sort === targetSort ? 'default' : targetSort;
+          document.querySelectorAll('.db-sort-btn').forEach(b => {
+            const active = b.dataset.sort === state.dbFilters.sort;
+            b.className = active
+              ? 'db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.getElementById('db-search-input').addEventListener('input', e => {
+        state.dbFilters.search = e.target.value;
+        renderDatabase();
+      });
+
+      // Dashboard Controls
+      document.querySelectorAll('.dash-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dashRange = btn.dataset.range;
+          renderDashboard();
+        });
+      });
+
+      document.getElementById('btn-toggle-demo').addEventListener('click', () => {
+        state.demoHistoryEnabled = !state.demoHistoryEnabled;
+        saveState();
+        renderDashboard();
+      });
+
+      document.querySelectorAll('.goal-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.goal;
+          const delta = parseInt(btn.dataset.delta, 10);
+          const minVal = key === 'calories' ? 1000 : (key === 'fiber' ? 10 : 40);
+          state.goals[key] = Math.max(minVal, state.goals[key] + delta);
+          saveState();
+          renderDashboard();
+        });
+      });
+
+      // Export & Clear
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ goals: state.goals, logs: state.logs, customFoods: state.customFoods }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `macrolens-backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported local backup');
+      });
+
+      document.getElementById('btn-reset-data').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-clear').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+        state.logs = [];
+        saveState();
+        document.getElementById('confirm-modal').classList.add('hidden');
+        renderDashboard();
+        renderToday();
+        showToast('Cleared all logged meals');
+      });
+
+      // Apple iPhone Install Modal & App File Download
+      document.getElementById('btn-install-help').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-ok-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        try {
+          const htmlBlob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+          const url = URL.createObjectURL(htmlBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'macro_lens.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Download started — or use Copy HTML');
+        } catch (e) {
+          showToast('Use Copy HTML to save the code');
+        }
+      });
+
+      document.getElementById('btn-copy-html').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullHtml).then(() => {
+            showToast('Copied full app HTML!');
+          }).catch(() => fallbackCopy(fullHtml));
+        } else {
+          fallbackCopy(fullHtml);
+        }
+      });
+
+      renderToday();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body></html>
