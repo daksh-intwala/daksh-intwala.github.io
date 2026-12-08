@@ -1,0 +1,69 @@
+{
+  "goals": {
+    "protein": 150,
+    "fiber": 30,
+    "calories": 2200,
+    "carbs": 220,
+    "fat": 70
+  },
+  "logs": [
+    {
+      "id": "log_1796768627700_vwgr",
+      "date": "2026-12-08",
+      "meal": "Dinner",
+      "foodId": "us-oats",
+      "name": "Rolled Oats w/ Chia & Berries",
+      "cuisine": "American",
+      "source": "Homemade",
+      "portion": 1,
+      "calories": 310,
+      "protein": 11,
+      "fiber": 10,
+      "carbs": 50,
+      "fat": 7
+    },
+    {
+      "id": "log_1796768641862_6zey",
+      "date": "2026-12-08",
+      "meal": "Dinner",
+      "foodId": "us-yogurt-bowl",
+      "name": "Greek Yogurt + Raspberries + Almonds",
+      "cuisine": "American",
+      "source": "Homemade",
+      "portion": 1,
+      "calories": 270,
+      "protein": 22,
+      "fiber": 9,
+      "carbs": 22,
+      "fat": 9
+    },
+    {
+      "id": "log_1796768763332_cs5r",
+      "date": "2026-12-08",
+      "meal": "Dinner",
+      "foodId": "mx-black-beans",
+      "name": "Black Beans Cooked",
+      "cuisine": "Mexican",
+      "source": "Grocery",
+      "portion": 1,
+      "calories": 114,
+      "protein": 7.6,
+      "fiber": 7.5,
+      "carbs": 20,
+      "fat": 0.5
+    }
+  ],
+  "favorites": [
+    "ff-chipotle-chk",
+    "us-yogurt-bowl",
+    "us-eggs-toast",
+    "in-butter-home",
+    "us-chk-breast",
+    "us-whey",
+    "in-chana",
+    "it-margherita"
+  ],
+  "customFoods": [],
+  "demoHistoryEnabled": true,
+  "updatedAt": 1796768833539
+}
