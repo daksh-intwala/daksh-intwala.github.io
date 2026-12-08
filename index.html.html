@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MacroLens" />
+  <meta name="theme-color" content="#059669" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <title>MacroLens — Local Phone Macro &amp; Protein Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    .safe-bottom-nav {
+      padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-btn { transition: transform 0.12s ease, background-color 0.15s ease; }
+    .tap-btn:active { transform: scale(0.96); }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-enter { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+  <!-- App Shell (Phone-first centered container) -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 relative shadow-sm">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="scan-line" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-slate-900 leading-tight">MacroLens</h1>
+          <p class="text-[11px] font-medium text-emerald-700 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            Local iPhone &amp; Web App
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-install-help" type="button" class="tap-btn px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center gap-1">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Install iPhone App</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="px-4 pt-4 pb-6 space-y-4">
+
+      <!-- ==================== VIEW 1: TODAY ==================== -->
+      <section id="view-today" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <p id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400"></p>
+            <h2 class="text-xl font-bold text-slate-900">Daily Macros</h2>
+          </div>
+          <button id="btn-go-snap" type="button" class="tap-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Snap Meal</span>
+          </button>
+        </div>
+
+        <!-- Hero Protein & Fiber Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Protein</span>
+              <span id="today-protein-pct" class="text-xs font-bold text-emerald-600">0%</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="today-protein-val" class="text-2xl font-extrabold text-slate-900">0</span>
+              <span id="today-protein-goal" class="text-xs font-medium text-slate-400">/ 150g</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+              <div id="today-protein-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="today-protein-rem" class="text-[11px] text-slate-500 mt-1.5 font-medium">150g left today</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Fiber</span>
+              <span id="today-fiber-pct" class="text-xs font-bold text-amber-600">0%</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="today-fiber-val" class="text-2xl font-extrabold text-slate-900">0</span>
+              <span id="today-fiber-goal" class="text-xs font-medium text-slate-400">/ 30g</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+              <div id="today-fiber-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="today-fiber-rem" class="text-[11px] text-slate-500 mt-1.5 font-medium">30g left today</p>
+          </div>
+        </div>
+
+        <!-- Secondary Macros Bar -->
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm grid grid-cols-3 divide-x divide-slate-100 text-center">
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Calories</p>
+            <p id="today-cal-val" class="text-base font-bold text-slate-900">0</p>
+            <p id="today-cal-goal" class="text-[10px] text-slate-400">of 2,200</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Carbs</p>
+            <p id="today-carbs-val" class="text-base font-bold text-slate-900">0g</p>
+            <p id="today-carbs-goal" class="text-[10px] text-slate-400">of 220g</p>
+          </div>
+          <div class="px-2">
+            <p class="text-[11px] font-medium text-slate-400">Fat</p>
+            <p id="today-fat-val" class="text-base font-bold text-slate-900">0g</p>
+            <p id="today-fat-goal" class="text-[10px] text-slate-400">of 70g</p>
+          </div>
+        </div>
+
+        <!-- 1-Tap Quick Add (Favorites + Presets) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">1-Tap Quick Add &amp; Favorites</h3>
+            <button id="btn-browse-all" type="button" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Browse all 76 →</button>
+          </div>
+          <div id="quick-add-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Today's Meal Log -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Today's Meals</h3>
+            <span id="today-meal-count" class="text-xs font-medium text-slate-400">0 items</span>
+          </div>
+          <div id="today-log-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: SNAP FOOD ==================== -->
+      <section id="view-snap" class="hidden space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Snap &amp; Analyze Food</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Take a photo or pick an image to match macros from the local database.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+          <div id="snap-preview-box" class="relative w-full h-56 rounded-xl bg-slate-900 overflow-hidden flex flex-col items-center justify-center text-slate-300">
+            <video id="live-video" class="hidden w-full h-full object-cover" autoplay playsinline muted></video>
+            <img id="snap-preview-img" class="hidden w-full h-full object-cover" alt="Captured meal preview" />
+            <div id="snap-placeholder" class="text-center px-6 space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto">
+                <i data-lucide="camera" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-semibold text-white">Ready to Scan Your Meal</p>
+              <p class="text-xs text-slate-400">Use your iPhone camera or tap a sample dish below</p>
+            </div>
+            <button id="btn-capture-frame" type="button" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 tap-btn px-5 py-2.5 rounded-full bg-emerald-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+              <i data-lucide="aperture" class="w-4 h-4"></i>
+              <span>Capture Photo</span>
+            </button>
+          </div>
+
+          <input id="camera-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-open-phone-camera" type="button" class="tap-btn py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Take / Pick Photo</span>
+            </button>
+            <button id="btn-toggle-live-cam" type="button" class="tap-btn py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
+              <i data-lucide="video" class="w-4 h-4"></i>
+              <span id="live-cam-label">Live Camera</span>
+            </button>
+          </div>
+
+          <div class="pt-1">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Or Test With 1-Tap Sample Photo</p>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-sample="indian" class="sample-snap-btn tap-btn p-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-100 text-center">
+                <div class="text-xl">🍛</div>
+                <div class="text-[10px] font-semibold text-orange-900 truncate mt-0.5">Butter Chk</div>
+              </button>
+              <button type="button" data-sample="mexican" class="sample-snap-btn tap-btn p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 text-center">
+                <div class="text-xl">🥗</div>
+                <div class="text-[10px] font-semibold text-emerald-900 truncate mt-0.5">Chipotle</div>
+              </button>
+              <button type="button" data-sample="italian" class="sample-snap-btn tap-btn p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-100 text-center">
+                <div class="text-xl">🍕</div>
+                <div class="text-[10px] font-semibold text-rose-900 truncate mt-0.5">Margherita</div>
+              </button>
+              <button type="button" data-sample="american" class="sample-snap-btn tap-btn p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-100 text-center">
+                <div class="text-xl">🐟</div>
+                <div class="text-[10px] font-semibold text-amber-900 truncate mt-0.5">Salmon</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Results Panel -->
+        <div id="snap-results-panel" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Top Database Matches</h3>
+              <p id="snap-color-summary" class="text-[11px] text-slate-500">Analyzed on-device</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Tap to Log</span>
+          </div>
+
+          <div id="snap-cuisine-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-snap-cuisine="All" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All Cuisines</button>
+            <button type="button" data-snap-cuisine="Indian" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Indian</button>
+            <button type="button" data-snap-cuisine="Mexican" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Mexican</button>
+            <button type="button" data-snap-cuisine="Italian" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Italian</button>
+            <button type="button" data-snap-cuisine="American" class="snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">American</button>
+          </div>
+
+          <div id="snap-matches-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: FOOD DATABASE ==================== -->
+      <section id="view-database" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Global Food Database</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tap filters &amp; star favorites — minimal typing</p>
+          </div>
+          <button id="btn-open-custom" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Custom</span>
+          </button>
+        </div>
+
+        <!-- Cuisine Filter Chips -->
+        <div class="space-y-2">
+          <div id="filter-cuisine-row" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-cuisine="All" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All Cuisines</button>
+            <button type="button" data-cuisine="American" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇺🇸 American</button>
+            <button type="button" data-cuisine="Indian" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇮🇳 Indian</button>
+            <button type="button" data-cuisine="Mexican" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇲🇽 Mexican</button>
+            <button type="button" data-cuisine="Italian" class="db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🇮🇹 Italian</button>
+          </div>
+
+          <!-- Source Filter Chips -->
+          <div id="filter-source-row" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-source="All" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shrink-0">All Sources</button>
+            <button type="button" data-source="Restaurant" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🍽️ Restaurant</button>
+            <button type="button" data-source="Fast Food" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🍔 Fast Food</button>
+            <button type="button" data-source="Grocery" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🛒 Grocery</button>
+            <button type="button" data-source="Homemade" class="db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🏠 Homemade</button>
+          </div>
+
+          <!-- Macro Quick Toggles + Sort Pills -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button id="toggle-high-protein" type="button" class="tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">💪 25g+ Protein</button>
+            <button id="toggle-high-fiber" type="button" class="tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">🌾 5g+ Fiber</button>
+            <button type="button" data-sort="protein" class="db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">↓ Top Protein</button>
+            <button type="button" data-sort="fiber" class="db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">↓ Top Fiber</button>
+          </div>
+
+          <!-- Optional Search -->
+          <input id="db-search-input" type="search" placeholder="Optional keyword filter (e.g. Chipotle, Dosa, Salmon)..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="db-count-label">76 foods</span>
+          <span>Tap ★ to pin · Tap item to log</span>
+        </div>
+
+        <div id="db-food-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: PROTEIN DASHBOARD ==================== -->
+      <section id="view-dashboard" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Protein Dashboard</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Track intake consistency over time</p>
+          </div>
+          <button id="btn-toggle-demo" type="button" class="tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Demo History: ON
+          </button>
+        </div>
+
+        <!-- Timeframe Segmented Control: Day, 5-Day, Week, Month, Year -->
+        <div class="bg-slate-200/70 p-1 rounded-2xl grid grid-cols-5 gap-1">
+          <button type="button" data-range="day" class="dash-range-btn py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm">Day</button>
+          <button type="button" data-range="5day" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">5-Day</button>
+          <button type="button" data-range="week" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Week</button>
+          <button type="button" data-range="month" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Month</button>
+          <button type="button" data-range="year" class="dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600">Year</button>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p id="kpi-avg-label" class="text-[11px] font-medium text-slate-400">Today Protein</p>
+            <p id="kpi-avg-protein" class="text-lg font-extrabold text-emerald-600 mt-0.5">0g</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-400">Avg Fiber</p>
+            <p id="kpi-avg-fiber" class="text-lg font-extrabold text-amber-600 mt-0.5">0g</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-400">Goal Hit</p>
+            <p id="kpi-goal-hit" class="text-lg font-extrabold text-slate-900 mt-0.5">0%</p>
+          </div>
+        </div>
+
+        <!-- Main Protein Chart -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 id="chart-title" class="text-sm font-bold text-slate-800">Today's Protein by Meal</h3>
+            <span id="chart-target-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Goal: 150g/day</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="protein-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Daily Goal Steppers (Zero Typing!) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">Daily Targets (Tap +/-)</h3>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Protein Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="protein" data-delta="-5" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-protein" class="w-14 text-center text-xs font-bold text-slate-900">150g</span>
+                <button type="button" data-goal="protein" data-delta="5" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 font-bold text-emerald-800">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Fiber Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="fiber" data-delta="-2" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-fiber" class="w-14 text-center text-xs font-bold text-slate-900">30g</span>
+                <button type="button" data-goal="fiber" data-delta="2" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-amber-800">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Calorie Goal</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-goal="calories" data-delta="-50" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span id="goal-display-calories" class="w-14 text-center text-xs font-bold text-slate-900">2200</span>
+                <button type="button" data-goal="calories" data-delta="50" class="goal-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-slate-800">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Repo Sync (Optional Persistent Cloud Save) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">GitHub Repo Sync</h3>
+              <p class="text-[11px] text-slate-400">Saves logs to <code class="bg-slate-100 px-1 rounded">macrolens_data.json</code></p>
+            </div>
+            <span id="gh-sync-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Not Connected</span>
+          </div>
+          <div class="space-y-2">
+            <input id="gh-repo-input" type="text" placeholder="username/username.github.io" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="gh-token-input" type="password" placeholder="GitHub Fine-Grained Token (Contents: Read & Write)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-gh-connect" type="button" class="tap-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Connect &amp; Sync</button>
+            <button id="btn-gh-push" type="button" class="tap-btn py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">Sync Now</button>
+          </div>
+        </div>
+
+        <!-- Local Data Backup / Reset -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-2">
+          <button id="btn-export-json" type="button" class="tap-btn flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export Backup</span>
+          </button>
+          <button id="btn-reset-data" type="button" class="tap-btn py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">
+            Clear Logs
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="safe-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <button type="button" data-tab="today" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 font-semibold">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Today</span>
+      </button>
+      <button type="button" data-tab="snap" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <i data-lucide="camera" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Snap</span>
+      </button>
+      <button type="button" data-tab="database" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <i data-lucide="utensils" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Foods</span>
+      </button>
+      <button type="button" data-tab="dashboard" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Dashboard</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== LOG MEAL BOTTOM SHEET ==================== -->
+  <div id="log-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div id="sheet-emoji" class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">🍽️</div>
+          <div>
+            <h3 id="sheet-title" class="text-base font-bold text-slate-900 leading-tight">Food Name</h3>
+            <p id="sheet-meta" class="text-xs text-slate-500 mt-0.5">Cuisine · Source · Serving</p>
+          </div>
+        </div>
+        <button id="btn-close-sheet" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-5 gap-1.5 bg-slate-50 rounded-2xl p-3 text-center">
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Calories</p>
+          <p id="sheet-cal" class="text-sm font-bold text-slate-900">0</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-emerald-600">Protein</p>
+          <p id="sheet-protein" class="text-sm font-extrabold text-emerald-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-amber-600">Fiber</p>
+          <p id="sheet-fiber" class="text-sm font-extrabold text-amber-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Carbs</p>
+          <p id="sheet-carbs" class="text-sm font-bold text-slate-700">0g</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium text-slate-400">Fat</p>
+          <p id="sheet-fat" class="text-sm font-bold text-slate-700">0g</p>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold text-slate-700">Portion Size</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-portion="0.5" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">0.5x</button>
+          <button type="button" data-portion="1" class="portion-pill py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">1x</button>
+          <button type="button" data-portion="1.5" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">1.5x</button>
+          <button type="button" data-portion="2" class="portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">2x</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold text-slate-700">Meal</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-meal="Breakfast" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Breakfast</button>
+          <button type="button" data-meal="Lunch" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">Lunch</button>
+          <button type="button" data-meal="Dinner" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Dinner</button>
+          <button type="button" data-meal="Snack" class="meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Snack</button>
+        </div>
+      </div>
+
+      <button id="btn-confirm-log" type="button" class="tap-btn w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md">
+        Add to Today's Log
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM FOOD STEPPER SHEET ==================== -->
+  <div id="custom-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Quick Custom Food</h3>
+          <p class="text-xs text-slate-500">Tap +/- steppers — saves to your local database</p>
+        </div>
+        <button id="btn-close-custom" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <input id="custom-name-input" type="text" placeholder="Optional name (defaults to Custom Meal)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-ccuisine="American" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">American</button>
+        <button type="button" data-ccuisine="Indian" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Indian</button>
+        <button type="button" data-ccuisine="Mexican" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Mexican</button>
+        <button type="button" data-ccuisine="Italian" class="custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0">Italian</button>
+      </div>
+
+      <div class="space-y-2.5 bg-slate-50 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-700">Protein (g)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="protein" data-cdelta="-5" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-protein" class="w-12 text-center text-xs font-bold">25g</span>
+            <button type="button" data-cmacro="protein" data-cdelta="5" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-700">Fiber (g)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="fiber" data-cdelta="-2" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-fiber" class="w-12 text-center text-xs font-bold">4g</span>
+            <button type="button" data-cmacro="fiber" data-cdelta="2" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-700">Calories</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-cmacro="calories" data-cdelta="-50" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold">-</button>
+            <span id="cval-calories" class="w-12 text-center text-xs font-bold">350</span>
+            <button type="button" data-cmacro="calories" data-cdelta="50" class="custom-step-btn tap-btn w-8 h-8 rounded-lg bg-slate-200 font-bold">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-save-custom" type="button" class="tap-btn w-full py-3.5 rounded-2xl bg-emerald-600 text-white text-sm font-bold shadow-md">
+        Save &amp; Log Food
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLE IPHONE INSTALL MODAL ==================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📱</span>
+          <h3 class="text-base font-bold text-slate-900">Install on Apple iPhone</h3>
+        </div>
+        <button id="btn-close-install" type="button" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        MacroLens includes Apple Web App metadata, a 180×180 Home Screen icon, and full-screen standalone mode so it installs on your iPhone like a native app with all data stored locally.
+      </p>
+      <div class="bg-slate-50 rounded-2xl p-3 space-y-2 text-xs text-slate-700">
+        <p><span class="font-bold text-slate-900">1. Host or Open over HTTPS:</span> iPhone's Files app blocks interactive HTML apps. Drop <code class="bg-slate-200 px-1 rounded">macro_lens.html</code> onto a free static host (like Netlify Drop or GitHub Pages) to get an <code class="bg-slate-200 px-1 rounded">https://</code> link.</p>
+        <p><span class="font-bold text-slate-900">2. Open in Safari &amp; Tap Share (□↑):</span> Open that link in Safari on your iPhone and tap Share.</p>
+        <p><span class="font-bold text-slate-900">3. Tap "Add to Home Screen":</span> MacroLens installs with its own icon and runs full-screen with all data stored locally on your iPhone.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-download-html" type="button" class="tap-btn py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Save HTML</span>
+        </button>
+        <button id="btn-copy-html" type="button" class="tap-btn py-2.5 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy HTML</span>
+        </button>
+      </div>
+      <button id="btn-ok-install" type="button" class="tap-btn w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM CLEAR MODAL ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white rounded-3xl p-5 space-y-3 shadow-2xl text-center">
+      <h3 class="text-base font-bold text-slate-900">Clear All Logged Meals?</h3>
+      <p class="text-xs text-slate-500">This removes your locally saved meal history from this device.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btn-cancel-clear" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button id="btn-confirm-clear" type="button" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 0. APPLE IPHONE PWA ICON & MANIFEST SETUP (100% Self-Contained)
+    // =========================================================================
+    function setupApplePWA() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 180;
+        iconCanvas.height = 180;
+        const ctx = iconCanvas.getContext('2d');
+        ctx.fillStyle = '#059669';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        // Viewfinder corners
+        [[36, 56, 36, 36, 56, 36], [124, 36, 144, 36, 144, 56], [36, 124, 36, 144, 56, 144], [124, 144, 144, 144, 144, 124]].forEach(([x1,y1,x2,y2,x3,y3]) => {
+          ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
+        });
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 58px Inter, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('M', 90, 94);
+
+        const iconUrl = iconCanvas.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        if (appleLink) appleLink.href = iconUrl;
+
+        const manifest = {
+          name: 'MacroLens — Local Macro & Protein Tracker',
+          short_name: 'MacroLens',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#059669',
+          icons: [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 1. EXPANDED GROUNDED GLOBAL FOOD MACRO DATABASE (76 Built-In Items)
+    //    Cuisines: Italian, Mexican, Indian, American
+    //    Sources:  Restaurant, Fast Food, Grocery, Homemade
+    // =========================================================================
+    const FOOD_DB = [
+      // --- FAST FOOD (19) ---
+      { id: 'ff-chipotle-chk', name: 'Chipotle Chicken Bowl (Brown Rice, Beans, Salsa)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 560, protein: 45, fiber: 11, carbs: 48, fat: 16, emoji: '🥗', colorRgb: [130, 145, 75] },
+      { id: 'ff-chipotle-stk', name: 'Chipotle Steak Bowl (White Rice, Fajita Veggies)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 350, protein: 42, fiber: 5, carbs: 29, fat: 13, emoji: '🥩', colorRgb: [135, 110, 80] },
+      { id: 'ff-cfa-nug8', name: 'Chick-fil-A Grilled Nuggets (8-ct)', cuisine: 'American', source: 'Fast Food', serving: '8 pieces', calories: 130, protein: 25, fiber: 0, carbs: 1, fat: 3, emoji: '🍗', colorRgb: [185, 125, 70] },
+      { id: 'ff-cfa-nug12', name: 'Chick-fil-A Grilled Nuggets (12-ct)', cuisine: 'American', source: 'Fast Food', serving: '12 pieces', calories: 200, protein: 38, fiber: 0, carbs: 2, fat: 4.5, emoji: '🍗', colorRgb: [185, 125, 70] },
+      { id: 'ff-cfa-sand', name: 'Chick-fil-A Chicken Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 440, protein: 28, fiber: 2, carbs: 41, fat: 18, emoji: '🍔', colorRgb: [200, 145, 85] },
+      { id: 'ff-cfa-grillsand', name: 'Chick-fil-A Grilled Chicken Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 380, protein: 28, fiber: 3, carbs: 44, fat: 12, emoji: '🥪', colorRgb: [180, 140, 85] },
+      { id: 'ff-cfa-wrap', name: 'Chick-fil-A Grilled Chicken Cool Wrap', cuisine: 'American', source: 'Fast Food', serving: '1 wrap', calories: 440, protein: 26, fiber: 13, carbs: 47, fat: 11, emoji: '🌯', colorRgb: [145, 165, 95] },
+      { id: 'ff-mcd-egg', name: "McDonald's Egg McMuffin", cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 310, protein: 17, fiber: 2, carbs: 30, fat: 13, emoji: '🍳', colorRgb: [215, 175, 95] },
+      { id: 'ff-mcd-bigmac', name: "McDonald's Big Mac", cuisine: 'American', source: 'Fast Food', serving: '1 burger', calories: 580, protein: 25, fiber: 3, carbs: 45, fat: 34, emoji: '🍔', colorRgb: [175, 125, 70] },
+      { id: 'ff-tb-power', name: 'Taco Bell Power Menu Bowl (Chicken, No Rice)', cuisine: 'Mexican', source: 'Fast Food', serving: '1 bowl', calories: 380, protein: 27, fiber: 7.1, carbs: 24, fat: 18, emoji: '🥣', colorRgb: [140, 130, 75] },
+      { id: 'ff-tb-taco', name: 'Taco Bell Soft Taco w/ Chicken', cuisine: 'Mexican', source: 'Fast Food', serving: '1 taco', calories: 160, protein: 12, fiber: 2, carbs: 16, fat: 5, emoji: '🌮', colorRgb: [195, 165, 105] },
+      { id: 'ff-cava-bowl', name: 'Cava Greens & Grains Chicken Bowl', cuisine: 'American', source: 'Fast Food', serving: '1 bowl', calories: 677, protein: 35, fiber: 5, carbs: 41, fat: 45, emoji: '🥗', colorRgb: [110, 145, 70] },
+      { id: 'ff-bk-whopper', name: 'Burger King Whopper w/ Cheese', cuisine: 'American', source: 'Fast Food', serving: '1 burger', calories: 790, protein: 31, fiber: 3, carbs: 51, fat: 50, emoji: '🍔', colorRgb: [170, 115, 65] },
+      { id: 'ff-sbux-eggbites', name: 'Starbucks Egg White & Red Pepper Bites', cuisine: 'American', source: 'Fast Food', serving: '2 bites', calories: 170, protein: 13, fiber: 0, carbs: 11, fat: 8, emoji: '🥚', colorRgb: [230, 215, 185] },
+      { id: 'ff-sbux-turkey', name: 'Starbucks Turkey Bacon & Egg White Sandwich', cuisine: 'American', source: 'Fast Food', serving: '1 sandwich', calories: 230, protein: 17, fiber: 2, carbs: 28, fat: 5, emoji: '🥪', colorRgb: [205, 185, 145] },
+      { id: 'ff-panera-goddess', name: 'Panera Green Goddess Cobb Salad w/ Chicken', cuisine: 'American', source: 'Fast Food', serving: '1 salad', calories: 480, protein: 31, fiber: 5, carbs: 24, fat: 28, emoji: '🥗', colorRgb: [105, 155, 75] },
+      { id: 'ff-panda-teriyaki', name: 'Panda Express Grilled Teriyaki Chicken (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 290, protein: 33, fiber: 1, carbs: 14, fat: 10, emoji: '🍗', colorRgb: [155, 105, 60] },
+      { id: 'ff-panda-steak', name: 'Panda Express Black Pepper Steak (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 210, protein: 25, fiber: 2, carbs: 11, fat: 10, emoji: '🥩', colorRgb: [120, 85, 65] },
+      { id: 'ff-panda-orange', name: 'Panda Express Orange Chicken (Entree)', cuisine: 'American', source: 'Fast Food', serving: '1 entree', calories: 490, protein: 12, fiber: 1, carbs: 51, fat: 23, emoji: '🍊', colorRgb: [205, 125, 50] },
+
+      // --- INDIAN (22) ---
+      { id: 'in-butter-rest', name: 'Butter Chicken (Restaurant Gravy)', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (250g)', calories: 650, protein: 38, fiber: 4, carbs: 32, fat: 40, emoji: '🍛', colorRgb: [205, 95, 45] },
+      { id: 'in-butter-home', name: 'Butter Chicken (Homemade Measured)', cuisine: 'Indian', source: 'Homemade', serving: '150g', calories: 390, protein: 27, fiber: 3, carbs: 9, fat: 27, emoji: '🍛', colorRgb: [200, 100, 50] },
+      { id: 'in-tandoori', name: 'Tandoori Chicken', cuisine: 'Indian', source: 'Restaurant', serving: '150g', calories: 263, protein: 39, fiber: 1, carbs: 4.5, fat: 10.5, emoji: '🍗', colorRgb: [195, 75, 45] },
+      { id: 'in-biryani', name: 'Chicken Biryani', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (250g)', calories: 480, protein: 22, fiber: 3, carbs: 55, fat: 18, emoji: '🍚', colorRgb: [205, 160, 85] },
+      { id: 'in-chana', name: 'Chana Masala / Chole', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 195, protein: 10, fiber: 8, carbs: 28, fat: 4, emoji: '🥘', colorRgb: [165, 105, 55] },
+      { id: 'in-moong-dal', name: 'Moong Dal Tadka', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 145, protein: 9, fiber: 4.8, carbs: 18, fat: 3, emoji: '🥣', colorRgb: [210, 175, 60] },
+      { id: 'in-dal-makhani', name: 'Dal Makhani (Cream & Butter)', cuisine: 'Indian', source: 'Restaurant', serving: '1 katori (150g)', calories: 280, protein: 11, fiber: 5, carbs: 22, fat: 14, emoji: '🥘', colorRgb: [140, 80, 55] },
+      { id: 'in-paneer-tikka', name: 'Paneer Tikka (Grilled)', cuisine: 'Indian', source: 'Restaurant', serving: '100g', calories: 265, protein: 18, fiber: 1, carbs: 4, fat: 20, emoji: '🧀', colorRgb: [210, 130, 65] },
+      { id: 'in-paneer-butter', name: 'Paneer Butter Masala', cuisine: 'Indian', source: 'Restaurant', serving: '1 katori (150g)', calories: 380, protein: 14, fiber: 3, carbs: 14, fat: 30, emoji: '🍛', colorRgb: [215, 115, 55] },
+      { id: 'in-palak-paneer', name: 'Palak Paneer (Spinach & Paneer)', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 260, protein: 14, fiber: 4.5, carbs: 10, fat: 18, emoji: '🥬', colorRgb: [75, 125, 65] },
+      { id: 'in-rajma', name: 'Rajma Curry (Kidney Beans)', cuisine: 'Indian', source: 'Homemade', serving: '1 katori (150g)', calories: 200, protein: 11, fiber: 7.5, carbs: 28, fat: 4, emoji: '🫘', colorRgb: [155, 65, 50] },
+      { id: 'in-roti', name: 'Whole Wheat Rotis (2 pcs)', cuisine: 'Indian', source: 'Homemade', serving: '2 rotis', calories: 170, protein: 6, fiber: 5.2, carbs: 34, fat: 1.5, emoji: '🫓', colorRgb: [195, 165, 120] },
+      { id: 'in-soya', name: 'Soya Chunks Curry', cuisine: 'Indian', source: 'Homemade', serving: '150g', calories: 172, protein: 26, fiber: 6, carbs: 12, fat: 2, emoji: '🍲', colorRgb: [175, 115, 65] },
+      { id: 'in-dosa', name: 'Masala Dosa (Restaurant)', cuisine: 'Indian', source: 'Restaurant', serving: '1 dosa', calories: 390, protein: 8, fiber: 4, carbs: 56, fat: 14, emoji: '🥞', colorRgb: [195, 155, 85] },
+      { id: 'in-idli-sambar', name: 'Idli (2 pcs) + Sambar Bowl', cuisine: 'Indian', source: 'Homemade', serving: '2 idlis + 1 katori', calories: 240, protein: 9, fiber: 5.5, carbs: 42, fat: 3, emoji: '🥟', colorRgb: [220, 210, 175] },
+      { id: 'in-poha', name: 'Vegetable Poha', cuisine: 'Indian', source: 'Homemade', serving: '1 plate', calories: 250, protein: 5, fiber: 3.5, carbs: 44, fat: 6, emoji: '🍚', colorRgb: [220, 200, 105] },
+      { id: 'in-aloo-paratha', name: 'Aloo Paratha (with Ghee)', cuisine: 'Indian', source: 'Homemade', serving: '1 paratha (100g)', calories: 300, protein: 7, fiber: 4, carbs: 38, fat: 13, emoji: '🫓', colorRgb: [190, 155, 95] },
+      { id: 'in-pav-bhaji', name: 'Pav Bhaji', cuisine: 'Indian', source: 'Restaurant', serving: '1 plate (300g)', calories: 480, protein: 11, fiber: 7, carbs: 64, fat: 19, emoji: '🍛', colorRgb: [200, 95, 50] },
+      { id: 'in-khichdi', name: 'Moong Dal Khichdi', cuisine: 'Indian', source: 'Homemade', serving: '1 bowl', calories: 210, protein: 9, fiber: 4, carbs: 35, fat: 4, emoji: '🥣', colorRgb: [205, 185, 110] },
+      { id: 'in-egg-curry', name: 'Indian Egg Curry (2 Eggs in Gravy)', cuisine: 'Indian', source: 'Homemade', serving: '2 eggs + gravy', calories: 280, protein: 14, fiber: 2.5, carbs: 10, fat: 21, emoji: '🥚', colorRgb: [195, 105, 55] },
+      { id: 'in-chilla', name: 'Moong Dal Chilla (2 pcs)', cuisine: 'Indian', source: 'Homemade', serving: '2 chillas', calories: 240, protein: 14, fiber: 7, carbs: 32, fat: 5, emoji: '🥞', colorRgb: [195, 175, 85] },
+      { id: 'in-roasted-chana', name: 'Roasted Chana (Chickpeas)', cuisine: 'Indian', source: 'Grocery', serving: '1 katori (40g)', calories: 145, protein: 8, fiber: 6, carbs: 22, fat: 2.5, emoji: '🥜', colorRgb: [185, 150, 85] },
+
+      // --- ITALIAN (13) ---
+      { id: 'it-margherita', name: 'Margherita Pizza (2 Slices)', cuisine: 'Italian', source: 'Restaurant', serving: '2 slices', calories: 510, protein: 22, fiber: 3.5, carbs: 48, fat: 25, emoji: '🍕', colorRgb: [210, 95, 55] },
+      { id: 'it-pepperoni', name: 'Pepperoni Pizza (2 Slices)', cuisine: 'Italian', source: 'Restaurant', serving: '2 slices', calories: 560, protein: 24, fiber: 3, carbs: 52, fat: 28, emoji: '🍕', colorRgb: [195, 75, 50] },
+      { id: 'it-bolognese', name: 'Spaghetti Bolognese', cuisine: 'Italian', source: 'Restaurant', serving: '1 bowl', calories: 810, protein: 39, fiber: 4, carbs: 89, fat: 33, emoji: '🍝', colorRgb: [190, 85, 55] },
+      { id: 'it-pomodoro', name: 'Spaghetti Pomodoro (Tomato & Basil)', cuisine: 'Italian', source: 'Restaurant', serving: '1 bowl', calories: 700, protein: 21, fiber: 5, carbs: 91, fat: 28, emoji: '🍝', colorRgb: [200, 85, 50] },
+      { id: 'it-lasagna', name: 'Lasagna Bolognese', cuisine: 'Italian', source: 'Restaurant', serving: '1 portion', calories: 1110, protein: 60, fiber: 6, carbs: 69, fat: 67, emoji: '🧀', colorRgb: [195, 105, 55] },
+      { id: 'it-chkparm-home', name: 'Chicken Parmesan (Light Homemade)', cuisine: 'Italian', source: 'Homemade', serving: '1 piece', calories: 320, protein: 28, fiber: 2, carbs: 12, fat: 10, emoji: '🍗', colorRgb: [190, 105, 60] },
+      { id: 'it-chkparm-rest', name: 'Chicken Parmesan (Restaurant)', cuisine: 'Italian', source: 'Restaurant', serving: '1 entree', calories: 880, protein: 43, fiber: 4, carbs: 81, fat: 37, emoji: '🍝', colorRgb: [195, 95, 55] },
+      { id: 'it-alfredo', name: 'Fettuccine Alfredo w/ Chicken', cuisine: 'Italian', source: 'Restaurant', serving: '1 entree', calories: 1280, protein: 65, fiber: 3, carbs: 88, fat: 75, emoji: '🍝', colorRgb: [225, 215, 185] },
+      { id: 'it-ww-pasta', name: 'Whole-Wheat Pasta & Turkey Bolognese', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 460, protein: 34, fiber: 7, carbs: 54, fat: 11, emoji: '🍝', colorRgb: [175, 90, 60] },
+      { id: 'it-caprese', name: 'Caprese Salad (Mozzarella & Olive Oil)', cuisine: 'Italian', source: 'Homemade', serving: '1 plate', calories: 290, protein: 16, fiber: 2, carbs: 6, fat: 22, emoji: '🍅', colorRgb: [165, 120, 85] },
+      { id: 'it-prosciutto-panini', name: 'Prosciutto Grilled Cheese Sandwich', cuisine: 'Italian', source: 'Restaurant', serving: '1 sandwich', calories: 730, protein: 42, fiber: 2, carbs: 51, fat: 38, emoji: '🥪', colorRgb: [200, 165, 110] },
+      { id: 'it-minestrone', name: 'Hearty Minestrone Bean Soup', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 210, protein: 9, fiber: 7, carbs: 34, fat: 4, emoji: '🥣', colorRgb: [180, 90, 50] },
+      { id: 'it-shrimp-risotto', name: 'Lemon Pea & Shrimp Risotto', cuisine: 'Italian', source: 'Homemade', serving: '1 bowl', calories: 430, protein: 28, fiber: 4, carbs: 54, fat: 10, emoji: '🍤', colorRgb: [205, 195, 130] },
+
+      // --- MEXICAN (11) ---
+      { id: 'mx-burrito-asada', name: 'Carne Asada Burrito (Large)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito (320g)', calories: 592, protein: 29.4, fiber: 9, carbs: 75.2, fat: 24, emoji: '🌯', colorRgb: [185, 150, 105] },
+      { id: 'mx-burrito-chk', name: 'Chicken Burrito (Regular)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito (361g)', calories: 520, protein: 33, fiber: 6, carbs: 63, fat: 15, emoji: '🌯', colorRgb: [190, 155, 110] },
+      { id: 'mx-tacos-asada', name: 'Carne Asada Tacos (2 Corn Tortillas)', cuisine: 'Mexican', source: 'Restaurant', serving: '2 tacos', calories: 280, protein: 16, fiber: 6, carbs: 28, fat: 12, emoji: '🌮', colorRgb: [165, 130, 80] },
+      { id: 'mx-tacos-chk', name: 'Chicken Tacos (2 Corn Tortillas)', cuisine: 'Mexican', source: 'Restaurant', serving: '2 tacos', calories: 280, protein: 18, fiber: 6, carbs: 30, fat: 10, emoji: '🌮', colorRgb: [185, 145, 85] },
+      { id: 'mx-quesadilla', name: 'Chicken Quesadilla (Regular)', cuisine: 'Mexican', source: 'Restaurant', serving: '1 quesadilla', calories: 350, protein: 22, fiber: 3, carbs: 28, fat: 16, emoji: '🫓', colorRgb: [205, 165, 95] },
+      { id: 'mx-bean-burrito', name: 'Bean & Cheese Burrito', cuisine: 'Mexican', source: 'Restaurant', serving: '1 burrito', calories: 550, protein: 20, fiber: 11, carbs: 66, fat: 27, emoji: '🌯', colorRgb: [190, 155, 110] },
+      { id: 'mx-fajitas-chk', name: 'Stovetop Chicken Fajitas (2 Tortillas)', cuisine: 'Mexican', source: 'Homemade', serving: '2 fajitas', calories: 550, protein: 49, fiber: 7, carbs: 57, fat: 11, emoji: '🌮', colorRgb: [180, 125, 70] },
+      { id: 'mx-home-bowl', name: 'Chicken & Black Bean Burrito Bowl', cuisine: 'Mexican', source: 'Homemade', serving: '1 bowl', calories: 540, protein: 42, fiber: 12, carbs: 54, fat: 15, emoji: '🥗', colorRgb: [120, 135, 75] },
+      { id: 'mx-black-beans', name: 'Black Beans Cooked', cuisine: 'Mexican', source: 'Grocery', serving: '1/2 cup (86g)', calories: 114, protein: 7.6, fiber: 7.5, carbs: 20, fat: 0.5, emoji: '🫘', colorRgb: [55, 50, 55] },
+      { id: 'mx-pinto-beans', name: 'Pinto Beans Cooked', cuisine: 'Mexican', source: 'Grocery', serving: '1/2 cup (86g)', calories: 122, protein: 7.7, fiber: 7.7, carbs: 22, fat: 0.6, emoji: '🫘', colorRgb: [145, 110, 85] },
+      { id: 'mx-guac-chips', name: 'Guacamole & Tortilla Chips', cuisine: 'Mexican', source: 'Restaurant', serving: '1 side', calories: 340, protein: 5, fiber: 7, carbs: 32, fat: 22, emoji: '🥑', colorRgb: [130, 165, 75] },
+
+      // --- AMERICAN & GROCERY STAPLES (11) ---
+      { id: 'us-chk-breast', name: 'Grilled Chicken Breast', cuisine: 'American', source: 'Grocery', serving: '100g cooked', calories: 166, protein: 31, fiber: 0, carbs: 0, fat: 3.6, emoji: '🍗', colorRgb: [205, 175, 135] },
+      { id: 'us-salmon', name: 'Baked Atlantic Salmon', cuisine: 'American', source: 'Grocery', serving: '150g cooked', calories: 312, protein: 30.6, fiber: 0, carbs: 0, fat: 20.1, emoji: '🐟', colorRgb: [215, 135, 105] },
+      { id: 'us-tuna', name: 'Light Tuna in Water (Drained)', cuisine: 'American', source: 'Grocery', serving: '3 oz (85g)', calories: 90, protein: 20, fiber: 0, carbs: 0, fat: 0.8, emoji: '🐟', colorRgb: [195, 175, 165] },
+      { id: 'us-greek-yogurt', name: 'Plain Nonfat Greek Yogurt', cuisine: 'American', source: 'Grocery', serving: '1 container (170g)', calories: 100, protein: 17, fiber: 0, carbs: 6, fat: 0, emoji: '🥛', colorRgb: [240, 240, 238] },
+      { id: 'us-cottage-cheese', name: '2% Cottage Cheese + Raspberries', cuisine: 'American', source: 'Grocery', serving: '1 cup + 1/2 cup', calories: 215, protein: 24.4, fiber: 4, carbs: 14, fat: 5, emoji: '🥣', colorRgb: [235, 225, 228] },
+      { id: 'us-yogurt-bowl', name: 'Greek Yogurt + Raspberries + Almonds', cuisine: 'American', source: 'Homemade', serving: '1 bowl', calories: 270, protein: 22, fiber: 9, carbs: 22, fat: 9, emoji: '🍓', colorRgb: [220, 165, 175] },
+      { id: 'us-eggs-toast', name: '3 Eggs & Spinach w/ 2 Whole-Wheat Toast', cuisine: 'American', source: 'Homemade', serving: '1 plate', calories: 420, protein: 26, fiber: 5, carbs: 30, fat: 21, emoji: '🍳', colorRgb: [205, 175, 90] },
+      { id: 'us-whey', name: 'Whey Protein Shake', cuisine: 'American', source: 'Grocery', serving: '1 scoop', calories: 120, protein: 24, fiber: 1, carbs: 3, fat: 1.5, emoji: '🥤', colorRgb: [165, 130, 105] },
+      { id: 'us-oats', name: 'Rolled Oats w/ Chia & Berries', cuisine: 'American', source: 'Homemade', serving: '1 bowl', calories: 310, protein: 11, fiber: 10, carbs: 50, fat: 7, emoji: '🥣', colorRgb: [195, 175, 155] },
+      { id: 'us-lentils', name: 'Cooked Lentils', cuisine: 'American', source: 'Grocery', serving: '1/2 cup (99g)', calories: 115, protein: 9, fiber: 7.8, carbs: 20, fat: 0.4, emoji: '🫘', colorRgb: [135, 110, 75] },
+      { id: 'us-almonds', name: 'Roasted Almonds', cuisine: 'American', source: 'Grocery', serving: '1 oz (23 almonds)', calories: 164, protein: 6, fiber: 3.5, carbs: 6, fat: 14, emoji: '🥜', colorRgb: [165, 125, 85] }
+    ];
+
+    const DEFAULT_QUICK_IDS = ['ff-chipotle-chk', 'us-yogurt-bowl', 'us-eggs-toast', 'in-butter-home', 'us-chk-breast', 'us-whey', 'in-chana', 'it-margherita'];
+
+    // =========================================================================
+    // 2. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'macrolens_local_v2';
+    let memoryFallback = null;
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function dateOffsetStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function buildDemoHistory() {
+      const pattern = [142, 158, 128, 164, 151, 135, 172, 148, 155, 119, 160, 145, 152, 168, 139, 154, 147, 161, 133, 150, 159, 144, 166, 153, 140, 157, 162, 146, 155, 149];
+      const fiberPattern = [28, 32, 24, 34, 30, 26, 35, 29, 31, 22, 33, 27, 30, 34, 26, 31, 29, 32, 25, 30, 33, 28, 35, 31, 27, 32, 33, 29, 31, 30];
+      const history = {};
+      for (let i = 1; i <= 30; i++) {
+        history[dateOffsetStr(i)] = {
+          protein: pattern[(i - 1) % pattern.length],
+          fiber: fiberPattern[(i - 1) % fiberPattern.length]
+        };
+      }
+      const monthly = [132, 138, 141, 145, 149, 152, 148, 154, 151, 156, 153, 155];
+      return { daily: history, monthly };
+    }
+
+    const DEMO_HISTORY = buildDemoHistory();
+
+    let state = {
+      activeTab: 'today',
+      goals: { protein: 150, fiber: 30, calories: 2200, carbs: 220, fat: 70 },
+      logs: [],
+      favorites: [...DEFAULT_QUICK_IDS],
+      customFoods: [],
+      demoHistoryEnabled: true,
+      dbFilters: { cuisine: 'All', source: 'All', highProtein: false, highFiber: false, sort: 'default', search: '' },
+      dashRange: 'day',
+      snapState: { analyzedRgb: null, cuisineFilter: 'All' },
+      sheetFoodId: null,
+      sheetPortion: 1,
+      sheetMeal: 'Lunch',
+      customDraft: { cuisine: 'American', protein: 25, fiber: 4, calories: 350 }
+    };
+
+    function getAllFoods() {
+      return [...state.customFoods, ...FOOD_DB];
+    }
+
+    state.gh = { repo: '', token: '', sha: '' };
+
+    function applyLoadedPayload(parsed) {
+      if (!parsed || typeof parsed !== 'object') return;
+      if (parsed.goals) state.goals = { ...state.goals, ...parsed.goals };
+      if (Array.isArray(parsed.logs)) state.logs = parsed.logs;
+      if (Array.isArray(parsed.favorites) && parsed.favorites.length) state.favorites = parsed.favorites;
+      if (Array.isArray(parsed.customFoods)) state.customFoods = parsed.customFoods;
+      if (typeof parsed.demoHistoryEnabled === 'boolean') state.demoHistoryEnabled = parsed.demoHistoryEnabled;
+      if (parsed.gh && typeof parsed.gh === 'object') state.gh = { ...state.gh, ...parsed.gh };
+    }
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IDB'));
+        const req = indexedDB.open('MacroLensDB', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('store')) db.createObjectStore('store');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openIDB();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction('store', 'readonly');
+          const req = tx.objectStore('store').get(key);
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openIDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('store', 'readwrite');
+          tx.objectStore('store').put(val, key);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    function getPersistPayload() {
+      return {
+        goals: state.goals,
+        logs: state.logs,
+        favorites: state.favorites,
+        customFoods: state.customFoods,
+        demoHistoryEnabled: state.demoHistoryEnabled,
+        gh: state.gh,
+        updatedAt: Date.now()
+      };
+    }
+
+    async function loadState() {
+      let lsData = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('macrolens_local_v1');
+        if (raw) lsData = JSON.parse(raw);
+      } catch (e) {}
+      const idbData = await idbGet(STORAGE_KEY);
+      if (idbData && (!lsData || (idbData.updatedAt || 0) >= (lsData.updatedAt || 0))) {
+        applyLoadedPayload(idbData);
+      } else if (lsData) {
+        applyLoadedPayload(lsData);
+      } else if (memoryFallback) {
+        state = memoryFallback;
+      }
+    }
+
+    let ghPushTimer = null;
+    function saveState(skipGhPush) {
+      const payload = getPersistPayload();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        memoryFallback = JSON.parse(JSON.stringify(state));
+      }
+      idbSet(STORAGE_KEY, payload);
+      if (!skipGhPush && state.gh.repo && state.gh.token) {
+        clearTimeout(ghPushTimer);
+        ghPushTimer = setTimeout(() => pushToGitHub(true), 800);
+      }
+    }
+
+    function updateGhBadge(text, ok) {
+      const b = document.getElementById('gh-sync-badge');
+      if (!b) return;
+      b.textContent = text;
+      b.className = ok
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+    }
+
+    async function pullFromGitHub(silent) {
+      if (!state.gh.repo || !state.gh.token) return false;
+      const url = `https://api.github.com/repos/${state.gh.repo}/contents/macrolens_data.json`;
+      try {
+        updateGhBadge('Syncing...', true);
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${state.gh.token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (res.status === 404) {
+          updateGhBadge('Connected (New)', true);
+          await pushToGitHub(silent);
+          return true;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.gh.sha = data.sha || '';
+        const decoded = decodeURIComponent(escape(atob((data.content || '').replace(/\s/g, ''))));
+        const remote = JSON.parse(decoded);
+        if (remote) {
+          if (remote.goals) state.goals = { ...state.goals, ...remote.goals };
+          if (Array.isArray(remote.logs)) state.logs = remote.logs;
+          if (Array.isArray(remote.favorites) && remote.favorites.length) state.favorites = remote.favorites;
+          if (Array.isArray(remote.customFoods)) state.customFoods = remote.customFoods;
+          if (typeof remote.demoHistoryEnabled === 'boolean') state.demoHistoryEnabled = remote.demoHistoryEnabled;
+        }
+        saveState(true);
+        updateGhBadge('Synced ✓', true);
+        renderToday();
+        if (state.activeTab === 'dashboard') renderDashboard();
+        if (!silent) showToast('Loaded data from GitHub!');
+        return true;
+      } catch (err) {
+        updateGhBadge('Sync Error', false);
+        if (!silent) showToast('GitHub sync failed — check repo/token');
+        return false;
+      }
+    }
+
+    async function pushToGitHub(silent) {
+      if (!state.gh.repo || !state.gh.token) return;
+      const url = `https://api.github.com/repos/${state.gh.repo}/contents/macrolens_data.json`;
+      const syncObj = {
+        goals: state.goals,
+        logs: state.logs,
+        favorites: state.favorites,
+        customFoods: state.customFoods,
+        demoHistoryEnabled: state.demoHistoryEnabled,
+        updatedAt: Date.now()
+      };
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(syncObj, null, 2))));
+      try {
+        updateGhBadge('Saving...', true);
+        if (!state.gh.sha) {
+          const headRes = await fetch(url, {
+            headers: { Authorization: `Bearer ${state.gh.token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (headRes.ok) {
+            const headJson = await headRes.json();
+            state.gh.sha = headJson.sha || '';
+          }
+        }
+        const body = { message: 'Update MacroLens logs', content: contentB64 };
+        if (state.gh.sha) body.sha = state.gh.sha;
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${state.gh.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+        const out = await putRes.json();
+        state.gh.sha = (out.content && out.content.sha) ? out.content.sha : state.gh.sha;
+        saveState(true);
+        updateGhBadge('Synced ✓', true);
+        if (!silent) showToast('Saved logs to GitHub!');
+      } catch (err) {
+        state.gh.sha = '';
+        updateGhBadge('Sync Error', false);
+        if (!silent) showToast('GitHub save failed — check token permissions');
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS & TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied full app HTML!');
+      } catch (e) {
+        showToast('Copy failed — select from source');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function round1(n) {
+      return Math.round(n * 10) / 10;
+    }
+
+    function getDefaultMealForHour() {
+      const h = new Date().getHours();
+      if (h < 11) return 'Breakfast';
+      if (h < 15) return 'Lunch';
+      if (h < 21) return 'Dinner';
+      return 'Snack';
+    }
+
+    function getTodayLogs() {
+      const today = getTodayStr();
+      return state.logs.filter(l => l.date === today);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['today', 'snap', 'database', 'dashboard'].forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-emerald-600', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
+      if (tabName !== 'snap') stopLiveCamera();
+      if (tabName === 'today') renderToday();
+      if (tabName === 'database') renderDatabase();
+      if (tabName === 'dashboard') renderDashboard();
+    }
+
+    // =========================================================================
+    // 5. TODAY VIEW RENDERING
+    // =========================================================================
+    function renderToday() {
+      const todayDate = new Date();
+      document.getElementById('today-date-label').textContent = todayDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const allFoods = getAllFoods();
+      document.getElementById('btn-browse-all').textContent = `Browse all ${allFoods.length} →`;
+
+      const todayLogs = getTodayLogs();
+      const totals = todayLogs.reduce((acc, item) => {
+        acc.calories += item.calories;
+        acc.protein += item.protein;
+        acc.fiber += item.fiber;
+        acc.carbs += item.carbs;
+        acc.fat += item.fat;
+        return acc;
+      }, { calories: 0, protein: 0, fiber: 0, carbs: 0, fat: 0 });
+
+      const pGoal = Math.max(1, state.goals.protein);
+      const fGoal = Math.max(1, state.goals.fiber);
+      const pPct = Math.min(100, Math.round((totals.protein / pGoal) * 100));
+      const fPct = Math.min(100, Math.round((totals.fiber / fGoal) * 100));
+
+      document.getElementById('today-protein-val').textContent = `${round1(totals.protein)}g`;
+      document.getElementById('today-protein-goal').textContent = `/ ${pGoal}g`;
+      document.getElementById('today-protein-pct').textContent = `${pPct}%`;
+      document.getElementById('today-protein-bar').style.width = `${pPct}%`;
+      const pRem = Math.max(0, round1(pGoal - totals.protein));
+      document.getElementById('today-protein-rem').textContent = pRem === 0 ? 'Goal reached!' : `${pRem}g left today`;
+
+      document.getElementById('today-fiber-val').textContent = `${round1(totals.fiber)}g`;
+      document.getElementById('today-fiber-goal').textContent = `/ ${fGoal}g`;
+      document.getElementById('today-fiber-pct').textContent = `${fPct}%`;
+      document.getElementById('today-fiber-bar').style.width = `${fPct}%`;
+      const fRem = Math.max(0, round1(fGoal - totals.fiber));
+      document.getElementById('today-fiber-rem').textContent = fRem === 0 ? 'Goal reached!' : `${fRem}g left today`;
+
+      document.getElementById('today-cal-val').textContent = Math.round(totals.calories).toLocaleString();
+      document.getElementById('today-cal-goal').textContent = `of ${state.goals.calories.toLocaleString()}`;
+      document.getElementById('today-carbs-val').textContent = `${round1(totals.carbs)}g`;
+      document.getElementById('today-carbs-goal').textContent = `of ${state.goals.carbs}g`;
+      document.getElementById('today-fat-val').textContent = `${round1(totals.fat)}g`;
+      document.getElementById('today-fat-goal').textContent = `of ${state.goals.fat}g`;
+
+      // Quick Add Chips from Favorites
+      const quickContainer = document.getElementById('quick-add-chips');
+      const favIds = state.favorites.length ? state.favorites : DEFAULT_QUICK_IDS;
+      quickContainer.innerHTML = favIds.map(id => {
+        const f = allFoods.find(x => x.id === id);
+        if (!f) return '';
+        return `
+          <button type="button" data-food-id="${f.id}" class="quick-food-btn tap-btn shrink-0 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-left">
+            <span class="text-lg">${f.emoji}</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 max-w-[125px] truncate">${f.name}</p>
+              <p class="text-[10px] font-semibold text-emerald-600">${f.protein}g P · ${f.fiber}g Fb</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      quickContainer.querySelectorAll('.quick-food-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+
+      // Today's Meal List
+      document.getElementById('today-meal-count').textContent = `${todayLogs.length} ${todayLogs.length === 1 ? 'item' : 'items'}`;
+      const logList = document.getElementById('today-log-list');
+      if (todayLogs.length === 0) {
+        logList.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-200 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700">No meals logged yet today</p>
+            <p class="text-xs text-slate-400">Tap a Quick Add chip above, snap a food photo, or pick from the ${allFoods.length}-item database.</p>
+          </div>
+        `;
+        return;
+      }
+
+      logList.innerHTML = todayLogs.slice().reverse().map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.meal}</span>
+              <span class="text-[10px] font-medium text-slate-400">${item.portion}x</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 truncate mt-1">${item.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              <span class="font-bold text-emerald-600">${item.protein}g P</span> ·
+              <span class="font-semibold text-amber-600">${item.fiber}g Fb</span> ·
+              ${Math.round(item.calories)} kcal
+            </p>
+          </div>
+          <button type="button" data-del-id="${item.id}" class="del-log-btn tap-btn p-2 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      logList.querySelectorAll('.del-log-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.logs = state.logs.filter(l => l.id !== btn.dataset.delId);
+          saveState();
+          renderToday();
+          showToast('Removed meal');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. LOG MEAL BOTTOM SHEET
+    // =========================================================================
+    function openLogSheet(foodId) {
+      const food = getAllFoods().find(f => f.id === foodId);
+      if (!food) return;
+      state.sheetFoodId = foodId;
+      state.sheetPortion = 1;
+      state.sheetMeal = getDefaultMealForHour();
+
+      document.getElementById('sheet-emoji').textContent = food.emoji;
+      document.getElementById('sheet-title').textContent = food.name;
+      document.getElementById('sheet-meta').textContent = `${food.cuisine} · ${food.source} · ${food.serving}`;
+      updateSheetPreview();
+      document.getElementById('log-sheet-backdrop').classList.remove('hidden');
+    }
+
+    function updateSheetPreview() {
+      const food = getAllFoods().find(f => f.id === state.sheetFoodId);
+      if (!food) return;
+      const p = state.sheetPortion;
+      document.getElementById('sheet-cal').textContent = Math.round(food.calories * p);
+      document.getElementById('sheet-protein').textContent = `${round1(food.protein * p)}g`;
+      document.getElementById('sheet-fiber').textContent = `${round1(food.fiber * p)}g`;
+      document.getElementById('sheet-carbs').textContent = `${round1(food.carbs * p)}g`;
+      document.getElementById('sheet-fat').textContent = `${round1(food.fat * p)}g`;
+
+      document.querySelectorAll('.portion-pill').forEach(btn => {
+        const active = parseFloat(btn.dataset.portion) === p;
+        btn.className = active
+          ? 'portion-pill py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white'
+          : 'portion-pill py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+      });
+      document.querySelectorAll('.meal-pill').forEach(btn => {
+        const active = btn.dataset.meal === state.sheetMeal;
+        btn.className = active
+          ? 'meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white'
+          : 'meal-pill py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700';
+      });
+    }
+
+    function closeLogSheet() {
+      document.getElementById('log-sheet-backdrop').classList.add('hidden');
+      state.sheetFoodId = null;
+    }
+
+    function confirmLogSheet() {
+      const food = getAllFoods().find(f => f.id === state.sheetFoodId);
+      if (!food) return;
+      const mult = state.sheetPortion;
+      const entry = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: getTodayStr(),
+        meal: state.sheetMeal,
+        foodId: food.id,
+        name: food.name,
+        cuisine: food.cuisine,
+        source: food.source,
+        portion: mult,
+        calories: Math.round(food.calories * mult),
+        protein: round1(food.protein * mult),
+        fiber: round1(food.fiber * mult),
+        carbs: round1(food.carbs * mult),
+        fat: round1(food.fat * mult)
+      };
+      state.logs.push(entry);
+      saveState();
+      closeLogSheet();
+      showToast(`Logged +${entry.protein}g protein`);
+      if (state.activeTab !== 'today') switchTab('today');
+      else renderToday();
+    }
+
+    // =========================================================================
+    // 7. DATABASE VIEW (With Favorites Pinning & Macro Sorting)
+    // =========================================================================
+    function toggleFavorite(foodId) {
+      const idx = state.favorites.indexOf(foodId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Quick Add');
+      } else {
+        state.favorites.unshift(foodId);
+        showToast('Pinned to Quick Add');
+      }
+      saveState();
+      renderDatabase();
+    }
+
+    function renderDatabase() {
+      const { cuisine, source, highProtein, highFiber, sort, search } = state.dbFilters;
+      const q = search.trim().toLowerCase();
+
+      let filtered = getAllFoods().filter(f => {
+        if (cuisine !== 'All' && f.cuisine !== cuisine) return false;
+        if (source !== 'All' && f.source !== source) return false;
+        if (highProtein && f.protein < 25) return false;
+        if (highFiber && f.fiber < 5) return false;
+        if (q && !f.name.toLowerCase().includes(q) && !f.cuisine.toLowerCase().includes(q) && !f.source.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'protein') filtered = filtered.slice().sort((a, b) => b.protein - a.protein);
+      if (sort === 'fiber') filtered = filtered.slice().sort((a, b) => b.fiber - a.fiber);
+
+      document.getElementById('db-count-label').textContent = `${filtered.length} ${filtered.length === 1 ? 'food' : 'foods'}`;
+      const list = document.getElementById('db-food-list');
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-100">No foods match those filters. Tap "All Cuisines" or "All Sources" to reset.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(f => {
+        const isFav = state.favorites.includes(f.id);
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 hover:border-emerald-300 shadow-sm flex items-center justify-between gap-2">
+            <button type="button" data-fav-id="${f.id}" class="fav-toggle-btn tap-btn p-2 rounded-xl ${isFav ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-400'} shrink-0" title="Pin to Quick Add">
+              <span class="text-sm">${isFav ? '★' : '☆'}</span>
+            </button>
+            <button type="button" data-food-id="${f.id}" class="db-item-btn tap-btn flex-1 min-w-0 text-left flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xl shrink-0">${f.emoji}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${f.name}</p>
+                  <p class="text-[11px] text-slate-400">${f.cuisine} · ${f.source} · ${f.serving}</p>
+                  <div class="flex items-center gap-2 mt-0.5 text-xs">
+                    <span class="font-bold text-emerald-600">${f.protein}g P</span>
+                    <span class="font-semibold text-amber-600">${f.fiber}g Fb</span>
+                    <span class="text-slate-400">${f.calories} kcal</span>
+                  </div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">+ Log</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.db-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+      list.querySelectorAll('.fav-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.favId));
+      });
+    }
+
+    // =========================================================================
+    // 8. SNAP FOOD: PHONE CAMERA & ON-DEVICE IMAGE MACRO ANALYZER
+    // =========================================================================
+    let activeStream = null;
+
+    function stopLiveCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      const video = document.getElementById('live-video');
+      video.classList.add('hidden');
+      document.getElementById('btn-capture-frame').classList.add('hidden');
+      document.getElementById('live-cam-label').textContent = 'Live Camera';
+    }
+
+    async function toggleLiveCamera() {
+      const video = document.getElementById('live-video');
+      if (activeStream) {
+        stopLiveCamera();
+        document.getElementById('snap-placeholder').classList.remove('hidden');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Use "Take / Pick Photo" on this device');
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = activeStream;
+        video.classList.remove('hidden');
+        document.getElementById('snap-preview-img').classList.add('hidden');
+        document.getElementById('snap-placeholder').classList.add('hidden');
+        document.getElementById('btn-capture-frame').classList.remove('hidden');
+        document.getElementById('live-cam-label').textContent = 'Stop Cam';
+      } catch (err) {
+        showToast('Camera blocked — tap "Take / Pick Photo"');
+      }
+    }
+
+    function captureLiveFrame() {
+      const video = document.getElementById('live-video');
+      if (!video || !video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      stopLiveCamera();
+      displayAndAnalyzeImage(dataUrl);
+    }
+
+    function generateSampleFoodImage(type) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, 360, 240);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(180, 120, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      if (type === 'indian') {
+        ctx.fillStyle = '#cd5f2d';
+        ctx.beginPath(); ctx.arc(170, 125, 62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e07a3c';
+        ctx.beginPath(); ctx.arc(155, 115, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f3d9b1';
+        ctx.beginPath(); ctx.ellipse(230, 110, 28, 18, 0.4, 0, Math.PI * 2); ctx.fill();
+      } else if (type === 'mexican') {
+        ctx.fillStyle = '#7c9448';
+        ctx.beginPath(); ctx.arc(180, 120, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#473c38';
+        ctx.beginPath(); ctx.arc(155, 115, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d97736';
+        ctx.beginPath(); ctx.arc(205, 130, 22, 0, Math.PI * 2); ctx.fill();
+      } else if (type === 'italian') {
+        ctx.fillStyle = '#d9a45b';
+        ctx.beginPath(); ctx.arc(180, 120, 74, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cc4b37';
+        ctx.beginPath(); ctx.arc(180, 120, 60, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8f5ee';
+        [[-22,-15],[20,-18],[0,22],[-18,18],[24,14]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.arc(180 + dx, 120 + dy, 12, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        ctx.fillStyle = '#d98768';
+        ctx.beginPath(); ctx.roundRect(120, 92, 115, 55, 14); ctx.fill();
+        ctx.fillStyle = '#5f8d4e';
+        ctx.beginPath(); ctx.arc(150, 160, 24, 0, Math.PI * 2); ctx.fill();
+      }
+      return canvas.toDataURL('image/png');
+    }
+
+    function displayAndAnalyzeImage(srcUrl) {
+      const img = document.getElementById('snap-preview-img');
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 48;
+        c.height = 48;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 48, 48);
+        const data = ctx.getImageData(8, 8, 32, 32).data;
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 242 && data[i + 1] > 242 && data[i + 2] > 242) continue;
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+        if (count === 0) count = 1;
+        state.snapState.analyzedRgb = [Math.round(r / count), Math.round(g / count), Math.round(b / count)];
+        renderSnapMatches();
+      };
+      img.src = srcUrl;
+      img.classList.remove('hidden');
+      document.getElementById('snap-placeholder').classList.add('hidden');
+      document.getElementById('live-video').classList.add('hidden');
+    }
+
+    function renderSnapMatches() {
+      const rgb = state.snapState.analyzedRgb;
+      if (!rgb) return;
+      document.getElementById('snap-results-panel').classList.remove('hidden');
+      document.getElementById('snap-color-summary').textContent = `Visual profile RGB(${rgb[0]}, ${rgb[1]}, ${rgb[2]}) matched locally`;
+
+      const cuisine = state.snapState.cuisineFilter;
+      const pool = getAllFoods().filter(f => cuisine === 'All' || f.cuisine === cuisine);
+
+      const scored = pool.map(f => {
+        const dr = f.colorRgb[0] - rgb[0];
+        const dg = f.colorRgb[1] - rgb[1];
+        const db = f.colorRgb[2] - rgb[2];
+        const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+        const conf = Math.max(52, Math.min(98, Math.round(100 - dist * 0.28)));
+        return { ...f, dist, conf };
+      }).sort((a, b) => a.dist - b.dist).slice(0, 4);
+
+      const list = document.getElementById('snap-matches-list');
+      list.innerHTML = scored.map((f, idx) => `
+        <button type="button" data-food-id="${f.id}" class="snap-match-btn tap-btn w-full text-left bg-white rounded-2xl p-3.5 border ${idx === 0 ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-slate-100'} shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-11 h-11 rounded-xl bg-slate-50 flex items-center justify-center text-2xl shrink-0">${f.emoji}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${idx === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${f.conf}% match</span>
+                <span class="text-[10px] text-slate-400">${f.cuisine} · ${f.source}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate mt-0.5">${f.name}</p>
+              <p class="text-xs text-slate-500 mt-0.5">
+                <span class="font-bold text-emerald-600">${f.protein}g P</span> ·
+                <span class="font-semibold text-amber-600">${f.fiber}g Fb</span> ·
+                ${f.calories} kcal
+              </p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">Log</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.snap-match-btn').forEach(btn => {
+        btn.addEventListener('click', () => openLogSheet(btn.dataset.foodId));
+      });
+    }
+
+    // =========================================================================
+    // 9. DASHBOARD (DAY, 5-DAY, WEEK, MONTH, YEAR VIEWS)
+    // =========================================================================
+    let proteinChart = null;
+
+    function getDayTotals(dateStr) {
+      if (dateStr === getTodayStr()) {
+        return getTodayLogs().reduce((acc, l) => {
+          acc.protein += l.protein;
+          acc.fiber += l.fiber;
+          return acc;
+        }, { protein: 0, fiber: 0 });
+      }
+      const realLogs = state.logs.filter(l => l.date === dateStr);
+      if (realLogs.length > 0) {
+        return realLogs.reduce((acc, l) => {
+          acc.protein += l.protein;
+          acc.fiber += l.fiber;
+          return acc;
+        }, { protein: 0, fiber: 0 });
+      }
+      if (state.demoHistoryEnabled && DEMO_HISTORY.daily[dateStr]) {
+        return DEMO_HISTORY.daily[dateStr];
+      }
+      return { protein: 0, fiber: 0 };
+    }
+
+    function renderDashboard() {
+      const range = state.dashRange;
+      const goalP = Math.max(1, state.goals.protein);
+
+      document.querySelectorAll('.dash-range-btn').forEach(btn => {
+        const active = btn.dataset.range === range;
+        btn.className = active
+          ? 'dash-range-btn py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm'
+          : 'dash-range-btn py-2 rounded-xl text-xs font-semibold text-slate-600';
+      });
+
+      const demoBtn = document.getElementById('btn-toggle-demo');
+      demoBtn.textContent = `Demo History: ${state.demoHistoryEnabled ? 'ON' : 'OFF'}`;
+      demoBtn.className = state.demoHistoryEnabled
+        ? 'tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
+        : 'tap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+
+      document.getElementById('goal-display-protein').textContent = `${state.goals.protein}g`;
+      document.getElementById('goal-display-fiber').textContent = `${state.goals.fiber}g`;
+      document.getElementById('goal-display-calories').textContent = state.goals.calories;
+      document.getElementById('chart-target-badge').textContent = `Goal: ${goalP}g/day`;
+
+      let labels = [];
+      let proteinData = [];
+      let fiberData = [];
+      let chartType = 'bar';
+      let chartTitle = "Today's Protein by Meal";
+      let avgLabel = 'Today Protein';
+      let avgP = 0;
+      let avgFb = 0;
+      let hitPct = 0;
+
+      if (range === 'day') {
+        const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+        const todayLogs = getTodayLogs();
+        labels = meals;
+        proteinData = meals.map(m => round1(todayLogs.filter(l => l.meal === m).reduce((s, l) => s + l.protein, 0)));
+        fiberData = meals.map(m => round1(todayLogs.filter(l => l.meal === m).reduce((s, l) => s + l.fiber, 0)));
+        avgP = round1(proteinData.reduce((a, b) => a + b, 0));
+        avgFb = round1(fiberData.reduce((a, b) => a + b, 0));
+        hitPct = Math.min(100, Math.round((avgP / goalP) * 100));
+      } else if (range === '5day' || range === 'week') {
+        const days = range === '5day' ? 5 : 7;
+        chartTitle = range === '5day' ? '5-Day Daily Protein Intake' : '7-Day Daily Protein Intake';
+        avgLabel = `${days}-Day Avg`;
+        for (let i = days - 1; i >= 0; i--) {
+          const ds = dateOffsetStr(i);
+          const dObj = new Date();
+          dObj.setDate(dObj.getDate() - i);
+          labels.push(i === 0 ? 'Today' : dObj.toLocaleDateString('en-US', { weekday: 'short' }));
+          const t = getDayTotals(ds);
+          proteinData.push(round1(t.protein));
+          fiberData.push(round1(t.fiber));
+        }
+        avgP = Math.round(proteinData.reduce((a, b) => a + b, 0) / days);
+        avgFb = Math.round(fiberData.reduce((a, b) => a + b, 0) / days);
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / days) * 100);
+      } else if (range === 'month') {
+        chartType = 'line';
+        chartTitle = '30-Day Daily Protein Trend';
+        avgLabel = '30-Day Avg';
+        for (let i = 29; i >= 0; i--) {
+          const ds = dateOffsetStr(i);
+          const dObj = new Date();
+          dObj.setDate(dObj.getDate() - i);
+          labels.push(i === 0 ? 'Today' : `${dObj.getMonth() + 1}/${dObj.getDate()}`);
+          const t = getDayTotals(ds);
+          proteinData.push(round1(t.protein));
+          fiberData.push(round1(t.fiber));
+        }
+        avgP = Math.round(proteinData.reduce((a, b) => a + b, 0) / 30);
+        avgFb = Math.round(fiberData.reduce((a, b) => a + b, 0) / 30);
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / 30) * 100);
+      } else if (range === 'year') {
+        chartTitle = 'Yearly Monthly Avg Protein';
+        avgLabel = 'Year Avg';
+        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const curMonth = new Date().getMonth();
+        const todayTotals = getDayTotals(getTodayStr());
+        proteinData = labels.map((_, idx) => {
+          if (idx === curMonth && todayTotals.protein > 0 && !state.demoHistoryEnabled) return round1(todayTotals.protein);
+          return state.demoHistoryEnabled ? DEMO_HISTORY.monthly[idx] : (idx === curMonth ? round1(todayTotals.protein) : 0);
+        });
+        fiberData = labels.map(() => state.demoHistoryEnabled ? 29 : round1(todayTotals.fiber));
+        const activeMonths = proteinData.filter(v => v > 0);
+        avgP = activeMonths.length ? Math.round(activeMonths.reduce((a, b) => a + b, 0) / activeMonths.length) : 0;
+        avgFb = activeMonths.length ? Math.round(fiberData.reduce((a, b) => a + b, 0) / fiberData.length) : 0;
+        hitPct = Math.round((proteinData.filter(v => v >= goalP).length / 12) * 100);
+      }
+
+      document.getElementById('chart-title').textContent = chartTitle;
+      document.getElementById('kpi-avg-label').textContent = avgLabel;
+      document.getElementById('kpi-avg-protein').textContent = `${avgP}g`;
+      document.getElementById('kpi-avg-fiber').textContent = `${avgFb}g`;
+      document.getElementById('kpi-goal-hit').textContent = `${hitPct}%`;
+
+      const ctx = document.getElementById('protein-chart').getContext('2d');
+      if (proteinChart) proteinChart.destroy();
+
+      const targetLine = range === 'day' ? null : labels.map(() => goalP);
+      const datasets = [
+        {
+          label: 'Protein (g)',
+          data: proteinData,
+          backgroundColor: chartType === 'line' ? 'rgba(16, 185, 129, 0.14)' : '#10b981',
+          borderColor: '#059669',
+          borderWidth: chartType === 'line' ? 2.5 : 0,
+          borderRadius: 6,
+          fill: chartType === 'line',
+          tension: 0.35,
+          pointRadius: chartType === 'line' ? 2 : 0
+        },
+        {
+          label: 'Fiber (g)',
+          data: fiberData,
+          backgroundColor: '#f59e0b',
+          borderColor: '#d97706',
+          borderWidth: chartType === 'line' ? 2 : 0,
+          borderRadius: 6,
+          tension: 0.35,
+          pointRadius: 0
+        }
+      ];
+
+      if (targetLine) {
+        datasets.push({
+          label: 'Protein Goal',
+          data: targetLine,
+          type: 'line',
+          borderColor: '#0f172a',
+          borderDash: [5, 5],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false
+        });
+      }
+
+      proteinChart = new Chart(ctx, {
+        type: chartType,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { boxWidth: 10, font: { size: 11, family: 'Inter' } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 }, maxTicksLimit: 8 }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. CUSTOM FOOD SHEET
+    // =========================================================================
+    function updateCustomSheet() {
+      document.getElementById('cval-protein').textContent = `${state.customDraft.protein}g`;
+      document.getElementById('cval-fiber').textContent = `${state.customDraft.fiber}g`;
+      document.getElementById('cval-calories').textContent = state.customDraft.calories;
+      document.querySelectorAll('.custom-cuisine-btn').forEach(b => {
+        const active = b.dataset.ccuisine === state.customDraft.cuisine;
+        b.className = active
+          ? 'custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+          : 'custom-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 shrink-0';
+      });
+    }
+
+    // =========================================================================
+    // 11. EVENT WIRING & INIT
+    // =========================================================================
+    async function init() {
+      setupApplePWA();
+      await loadState();
+      if (window.lucide) lucide.createIcons();
+
+      const ghRepoEl = document.getElementById('gh-repo-input');
+      const ghTokenEl = document.getElementById('gh-token-input');
+      if (state.gh.repo) ghRepoEl.value = state.gh.repo;
+      if (state.gh.token) ghTokenEl.value = state.gh.token;
+      if (state.gh.repo && state.gh.token) {
+        updateGhBadge('Connected', true);
+        pullFromGitHub(true);
+      }
+      document.getElementById('btn-gh-connect').addEventListener('click', async () => {
+        const repo = ghRepoEl.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+        const token = ghTokenEl.value.trim();
+        if (!repo || !token) { showToast('Enter repo and token'); return; }
+        state.gh.repo = repo;
+        state.gh.token = token;
+        state.gh.sha = '';
+        saveState(true);
+        await pullFromGitHub(false);
+      });
+      document.getElementById('btn-gh-push').addEventListener('click', () => {
+        if (!state.gh.repo || !state.gh.token) { showToast('Connect GitHub repo first'); return; }
+        pushToGitHub(false);
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-go-snap').addEventListener('click', () => switchTab('snap'));
+      document.getElementById('btn-browse-all').addEventListener('click', () => switchTab('database'));
+
+      // Sheet Controls
+      document.getElementById('btn-close-sheet').addEventListener('click', closeLogSheet);
+      document.getElementById('log-sheet-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'log-sheet-backdrop') closeLogSheet();
+      });
+      document.querySelectorAll('.portion-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sheetPortion = parseFloat(btn.dataset.portion);
+          updateSheetPreview();
+        });
+      });
+      document.querySelectorAll('.meal-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sheetMeal = btn.dataset.meal;
+          updateSheetPreview();
+        });
+      });
+      document.getElementById('btn-confirm-log').addEventListener('click', confirmLogSheet);
+
+      // Custom Food Controls
+      document.getElementById('btn-open-custom').addEventListener('click', () => {
+        updateCustomSheet();
+        document.getElementById('custom-sheet-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-custom').addEventListener('click', () => {
+        document.getElementById('custom-sheet-backdrop').classList.add('hidden');
+      });
+      document.querySelectorAll('.custom-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.customDraft.cuisine = btn.dataset.ccuisine;
+          updateCustomSheet();
+        });
+      });
+      document.querySelectorAll('.custom-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.cmacro;
+          const d = parseInt(btn.dataset.cdelta, 10);
+          state.customDraft[k] = Math.max(0, state.customDraft[k] + d);
+          updateCustomSheet();
+        });
+      });
+      document.getElementById('btn-save-custom').addEventListener('click', () => {
+        const nameInput = document.getElementById('custom-name-input').value.trim();
+        const name = nameInput || `Custom ${state.customDraft.cuisine} Meal #${state.customFoods.length + 1}`;
+        const newFood = {
+          id: 'custom_' + Date.now(),
+          name,
+          cuisine: state.customDraft.cuisine,
+          source: 'Homemade',
+          serving: '1 serving',
+          calories: state.customDraft.calories,
+          protein: state.customDraft.protein,
+          fiber: state.customDraft.fiber,
+          carbs: Math.max(0, Math.round((state.customDraft.calories - state.customDraft.protein * 4) / 8)),
+          fat: Math.max(0, Math.round((state.customDraft.calories - state.customDraft.protein * 4) / 18)),
+          emoji: '✨',
+          colorRgb: [160, 140, 110]
+        };
+        state.customFoods.unshift(newFood);
+        state.favorites.unshift(newFood.id);
+        saveState();
+        document.getElementById('custom-name-input').value = '';
+        document.getElementById('custom-sheet-backdrop').classList.add('hidden');
+        openLogSheet(newFood.id);
+        showToast('Saved custom food');
+      });
+
+      // Snap Food Controls
+      document.getElementById('btn-open-phone-camera').addEventListener('click', () => {
+        document.getElementById('camera-file-input').click();
+      });
+      document.getElementById('camera-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => displayAndAnalyzeImage(ev.target.result);
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('btn-toggle-live-cam').addEventListener('click', toggleLiveCamera);
+      document.getElementById('btn-capture-frame').addEventListener('click', captureLiveFrame);
+
+      document.querySelectorAll('.sample-snap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopLiveCamera();
+          displayAndAnalyzeImage(generateSampleFoodImage(btn.dataset.sample));
+        });
+      });
+
+      document.querySelectorAll('.snap-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.snapState.cuisineFilter = btn.dataset.snapCuisine;
+          document.querySelectorAll('.snap-cuisine-btn').forEach(b => {
+            const active = b.dataset.snapCuisine === state.snapState.cuisineFilter;
+            b.className = active
+              ? 'snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'snap-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderSnapMatches();
+        });
+      });
+
+      // Database Filter & Sort Controls
+      document.querySelectorAll('.db-cuisine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dbFilters.cuisine = btn.dataset.cuisine;
+          document.querySelectorAll('.db-cuisine-btn').forEach(b => {
+            const active = b.dataset.cuisine === state.dbFilters.cuisine;
+            b.className = active
+              ? 'db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'db-cuisine-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.querySelectorAll('.db-source-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dbFilters.source = btn.dataset.source;
+          document.querySelectorAll('.db-source-btn').forEach(b => {
+            const active = b.dataset.source === state.dbFilters.source;
+            b.className = active
+              ? 'db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shrink-0'
+              : 'db-source-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.getElementById('toggle-high-protein').addEventListener('click', e => {
+        state.dbFilters.highProtein = !state.dbFilters.highProtein;
+        e.currentTarget.className = state.dbFilters.highProtein
+          ? 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shrink-0'
+          : 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+        renderDatabase();
+      });
+
+      document.getElementById('toggle-high-fiber').addEventListener('click', e => {
+        state.dbFilters.highFiber = !state.dbFilters.highFiber;
+        e.currentTarget.className = state.dbFilters.highFiber
+          ? 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-white shrink-0'
+          : 'tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+        renderDatabase();
+      });
+
+      document.querySelectorAll('.db-sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetSort = btn.dataset.sort;
+          state.dbFilters.sort = state.dbFilters.sort === targetSort ? 'default' : targetSort;
+          document.querySelectorAll('.db-sort-btn').forEach(b => {
+            const active = b.dataset.sort === state.dbFilters.sort;
+            b.className = active
+              ? 'db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shrink-0'
+              : 'db-sort-btn tap-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+          });
+          renderDatabase();
+        });
+      });
+
+      document.getElementById('db-search-input').addEventListener('input', e => {
+        state.dbFilters.search = e.target.value;
+        renderDatabase();
+      });
+
+      // Dashboard Controls
+      document.querySelectorAll('.dash-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dashRange = btn.dataset.range;
+          renderDashboard();
+        });
+      });
+
+      document.getElementById('btn-toggle-demo').addEventListener('click', () => {
+        state.demoHistoryEnabled = !state.demoHistoryEnabled;
+        saveState();
+        renderDashboard();
+      });
+
+      document.querySelectorAll('.goal-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.goal;
+          const delta = parseInt(btn.dataset.delta, 10);
+          const minVal = key === 'calories' ? 1000 : (key === 'fiber' ? 10 : 40);
+          state.goals[key] = Math.max(minVal, state.goals[key] + delta);
+          saveState();
+          renderDashboard();
+        });
+      });
+
+      // Export & Clear
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ goals: state.goals, logs: state.logs, customFoods: state.customFoods }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `macrolens-backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported local backup');
+      });
+
+      document.getElementById('btn-reset-data').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-clear').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+        state.logs = [];
+        saveState();
+        document.getElementById('confirm-modal').classList.add('hidden');
+        renderDashboard();
+        renderToday();
+        showToast('Cleared all logged meals');
+      });
+
+      // Apple iPhone Install Modal & App File Download
+      document.getElementById('btn-install-help').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-ok-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        try {
+          const htmlBlob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+          const url = URL.createObjectURL(htmlBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'macro_lens.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Download started — or use Copy HTML');
+        } catch (e) {
+          showToast('Use Copy HTML to save the code');
+        }
+      });
+
+      document.getElementById('btn-copy-html').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullHtml).then(() => {
+            showToast('Copied full app HTML!');
+          }).catch(() => fallbackCopy(fullHtml));
+        } else {
+          fallbackCopy(fullHtml);
+        }
+      });
+
+      renderToday();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
