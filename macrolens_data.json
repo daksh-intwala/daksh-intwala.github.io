@@ -54,6 +54,7 @@
     }
   ],
   "favorites": [
+    "custom_1796835223286",
     "ff-chipotle-chk",
     "us-yogurt-bowl",
     "us-eggs-toast",
@@ -63,7 +64,26 @@
     "in-chana",
     "it-margherita"
   ],
-  "customFoods": [],
+  "customFoods": [
+    {
+      "id": "custom_1796835223286",
+      "name": "Breafast Burrito",
+      "cuisine": "Mexican",
+      "source": "Homemade",
+      "serving": "1 serving",
+      "calories": 300,
+      "protein": 10,
+      "fiber": 0,
+      "carbs": 33,
+      "fat": 14,
+      "emoji": "✨",
+      "colorRgb": [
+        160,
+        140,
+        110
+      ]
+    }
+  ],
   "demoHistoryEnabled": true,
-  "updatedAt": 1796768833539
+  "updatedAt": 1796835224089
 }
