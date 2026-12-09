@@ -51,6 +51,21 @@
       "fiber": 7.5,
       "carbs": 20,
       "fat": 0.5
+    },
+    {
+      "id": "log_1796835226959_7i5b",
+      "date": "2026-12-09",
+      "meal": "Breakfast",
+      "foodId": "custom_1796835223286",
+      "name": "Breafast Burrito",
+      "cuisine": "Mexican",
+      "source": "Homemade",
+      "portion": 1,
+      "calories": 300,
+      "protein": 10,
+      "fiber": 0,
+      "carbs": 33,
+      "fat": 14
     }
   ],
   "favorites": [
@@ -85,5 +100,5 @@
     }
   ],
   "demoHistoryEnabled": true,
-  "updatedAt": 1796835224089
+  "updatedAt": 1796835227761
 }
