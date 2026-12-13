@@ -1,0 +1,2108 @@
+[
+  {
+    "id": "ff-chipotle-chk",
+    "name": "Chipotle Chicken Bowl (Brown Rice, Beans, Salsa)",
+    "cuisine": "Mexican",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 560,
+    "protein": 45,
+    "fiber": 11,
+    "carbs": 48,
+    "fat": 16,
+    "emoji": "🥗",
+    "colorRgb": [
+      130,
+      145,
+      75
+    ]
+  },
+  {
+    "id": "ff-chipotle-stk",
+    "name": "Chipotle Steak Bowl (White Rice, Fajita Veggies)",
+    "cuisine": "Mexican",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 350,
+    "protein": 42,
+    "fiber": 5,
+    "carbs": 29,
+    "fat": 13,
+    "emoji": "🥩",
+    "colorRgb": [
+      135,
+      110,
+      80
+    ]
+  },
+  {
+    "id": "ff-cfa-nug8",
+    "name": "Chick-fil-A Grilled Nuggets (8-ct)",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "8 pieces",
+    "calories": 130,
+    "protein": 25,
+    "fiber": 0,
+    "carbs": 1,
+    "fat": 3,
+    "emoji": "🍗",
+    "colorRgb": [
+      185,
+      125,
+      70
+    ]
+  },
+  {
+    "id": "ff-cfa-nug12",
+    "name": "Chick-fil-A Grilled Nuggets (12-ct)",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "12 pieces",
+    "calories": 200,
+    "protein": 38,
+    "fiber": 0,
+    "carbs": 2,
+    "fat": 4.5,
+    "emoji": "🍗",
+    "colorRgb": [
+      185,
+      125,
+      70
+    ]
+  },
+  {
+    "id": "ff-cfa-sand",
+    "name": "Chick-fil-A Chicken Sandwich",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 sandwich",
+    "calories": 440,
+    "protein": 28,
+    "fiber": 2,
+    "carbs": 41,
+    "fat": 18,
+    "emoji": "🍔",
+    "colorRgb": [
+      200,
+      145,
+      85
+    ]
+  },
+  {
+    "id": "ff-cfa-grillsand",
+    "name": "Chick-fil-A Grilled Chicken Sandwich",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 sandwich",
+    "calories": 380,
+    "protein": 28,
+    "fiber": 3,
+    "carbs": 44,
+    "fat": 12,
+    "emoji": "🥪",
+    "colorRgb": [
+      180,
+      140,
+      85
+    ]
+  },
+  {
+    "id": "ff-cfa-wrap",
+    "name": "Chick-fil-A Grilled Chicken Cool Wrap",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 wrap",
+    "calories": 440,
+    "protein": 26,
+    "fiber": 13,
+    "carbs": 47,
+    "fat": 11,
+    "emoji": "🌯",
+    "colorRgb": [
+      145,
+      165,
+      95
+    ]
+  },
+  {
+    "id": "ff-mcd-egg",
+    "name": "McDonald's Egg McMuffin",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 sandwich",
+    "calories": 310,
+    "protein": 17,
+    "fiber": 2,
+    "carbs": 30,
+    "fat": 13,
+    "emoji": "🍳",
+    "colorRgb": [
+      215,
+      175,
+      95
+    ]
+  },
+  {
+    "id": "ff-mcd-bigmac",
+    "name": "McDonald's Big Mac",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 burger",
+    "calories": 580,
+    "protein": 25,
+    "fiber": 3,
+    "carbs": 45,
+    "fat": 34,
+    "emoji": "🍔",
+    "colorRgb": [
+      175,
+      125,
+      70
+    ]
+  },
+  {
+    "id": "ff-tb-power",
+    "name": "Taco Bell Power Menu Bowl (Chicken, No Rice)",
+    "cuisine": "Mexican",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 380,
+    "protein": 27,
+    "fiber": 7.1,
+    "carbs": 24,
+    "fat": 18,
+    "emoji": "🥣",
+    "colorRgb": [
+      140,
+      130,
+      75
+    ]
+  },
+  {
+    "id": "ff-tb-taco",
+    "name": "Taco Bell Soft Taco w/ Chicken",
+    "cuisine": "Mexican",
+    "source": "Fast Food",
+    "serving": "1 taco",
+    "calories": 160,
+    "protein": 12,
+    "fiber": 2,
+    "carbs": 16,
+    "fat": 5,
+    "emoji": "🌮",
+    "colorRgb": [
+      195,
+      165,
+      105
+    ]
+  },
+  {
+    "id": "ff-cava-bowl",
+    "name": "Cava Greens & Grains Chicken Bowl",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 677,
+    "protein": 35,
+    "fiber": 5,
+    "carbs": 41,
+    "fat": 45,
+    "emoji": "🥗",
+    "colorRgb": [
+      110,
+      145,
+      70
+    ]
+  },
+  {
+    "id": "ff-bk-whopper",
+    "name": "Burger King Whopper w/ Cheese",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 burger",
+    "calories": 790,
+    "protein": 31,
+    "fiber": 3,
+    "carbs": 51,
+    "fat": 50,
+    "emoji": "🍔",
+    "colorRgb": [
+      170,
+      115,
+      65
+    ]
+  },
+  {
+    "id": "ff-sbux-eggbites",
+    "name": "Starbucks Egg White & Red Pepper Bites",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "2 bites",
+    "calories": 170,
+    "protein": 13,
+    "fiber": 0,
+    "carbs": 11,
+    "fat": 8,
+    "emoji": "🥚",
+    "colorRgb": [
+      230,
+      215,
+      185
+    ]
+  },
+  {
+    "id": "ff-sbux-turkey",
+    "name": "Starbucks Turkey Bacon & Egg White Sandwich",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 sandwich",
+    "calories": 230,
+    "protein": 17,
+    "fiber": 2,
+    "carbs": 28,
+    "fat": 5,
+    "emoji": "🥪",
+    "colorRgb": [
+      205,
+      185,
+      145
+    ]
+  },
+  {
+    "id": "ff-panera-goddess",
+    "name": "Panera Green Goddess Cobb Salad w/ Chicken",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 salad",
+    "calories": 480,
+    "protein": 31,
+    "fiber": 5,
+    "carbs": 24,
+    "fat": 28,
+    "emoji": "🥗",
+    "colorRgb": [
+      105,
+      155,
+      75
+    ]
+  },
+  {
+    "id": "ff-panda-teriyaki",
+    "name": "Panda Express Grilled Teriyaki Chicken (Entree)",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 entree",
+    "calories": 290,
+    "protein": 33,
+    "fiber": 1,
+    "carbs": 14,
+    "fat": 10,
+    "emoji": "🍗",
+    "colorRgb": [
+      155,
+      105,
+      60
+    ]
+  },
+  {
+    "id": "ff-panda-steak",
+    "name": "Panda Express Black Pepper Steak (Entree)",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 entree",
+    "calories": 210,
+    "protein": 25,
+    "fiber": 2,
+    "carbs": 11,
+    "fat": 10,
+    "emoji": "🥩",
+    "colorRgb": [
+      120,
+      85,
+      65
+    ]
+  },
+  {
+    "id": "ff-panda-orange",
+    "name": "Panda Express Orange Chicken (Entree)",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 entree",
+    "calories": 490,
+    "protein": 12,
+    "fiber": 1,
+    "carbs": 51,
+    "fat": 23,
+    "emoji": "🍊",
+    "colorRgb": [
+      205,
+      125,
+      50
+    ]
+  },
+  {
+    "id": "in-butter-rest",
+    "name": "Butter Chicken (Restaurant Gravy)",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 plate (250g)",
+    "calories": 650,
+    "protein": 38,
+    "fiber": 4,
+    "carbs": 32,
+    "fat": 40,
+    "emoji": "🍛",
+    "colorRgb": [
+      205,
+      95,
+      45
+    ]
+  },
+  {
+    "id": "in-butter-home",
+    "name": "Butter Chicken (Homemade Measured)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "150g",
+    "calories": 390,
+    "protein": 27,
+    "fiber": 3,
+    "carbs": 9,
+    "fat": 27,
+    "emoji": "🍛",
+    "colorRgb": [
+      200,
+      100,
+      50
+    ]
+  },
+  {
+    "id": "in-tandoori",
+    "name": "Tandoori Chicken",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "150g",
+    "calories": 263,
+    "protein": 39,
+    "fiber": 1,
+    "carbs": 4.5,
+    "fat": 10.5,
+    "emoji": "🍗",
+    "colorRgb": [
+      195,
+      75,
+      45
+    ]
+  },
+  {
+    "id": "in-biryani",
+    "name": "Chicken Biryani",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 plate (250g)",
+    "calories": 480,
+    "protein": 22,
+    "fiber": 3,
+    "carbs": 55,
+    "fat": 18,
+    "emoji": "🍚",
+    "colorRgb": [
+      205,
+      160,
+      85
+    ]
+  },
+  {
+    "id": "in-chana",
+    "name": "Chana Masala / Chole",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 katori (150g)",
+    "calories": 195,
+    "protein": 10,
+    "fiber": 8,
+    "carbs": 28,
+    "fat": 4,
+    "emoji": "🥘",
+    "colorRgb": [
+      165,
+      105,
+      55
+    ]
+  },
+  {
+    "id": "in-moong-dal",
+    "name": "Moong Dal Tadka",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 katori (150g)",
+    "calories": 145,
+    "protein": 9,
+    "fiber": 4.8,
+    "carbs": 18,
+    "fat": 3,
+    "emoji": "🥣",
+    "colorRgb": [
+      210,
+      175,
+      60
+    ]
+  },
+  {
+    "id": "in-dal-makhani",
+    "name": "Dal Makhani (Cream & Butter)",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 katori (150g)",
+    "calories": 280,
+    "protein": 11,
+    "fiber": 5,
+    "carbs": 22,
+    "fat": 14,
+    "emoji": "🥘",
+    "colorRgb": [
+      140,
+      80,
+      55
+    ]
+  },
+  {
+    "id": "in-paneer-tikka",
+    "name": "Paneer Tikka (Grilled)",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "100g",
+    "calories": 265,
+    "protein": 18,
+    "fiber": 1,
+    "carbs": 4,
+    "fat": 20,
+    "emoji": "🧀",
+    "colorRgb": [
+      210,
+      130,
+      65
+    ]
+  },
+  {
+    "id": "in-paneer-butter",
+    "name": "Paneer Butter Masala",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 katori (150g)",
+    "calories": 380,
+    "protein": 14,
+    "fiber": 3,
+    "carbs": 14,
+    "fat": 30,
+    "emoji": "🍛",
+    "colorRgb": [
+      215,
+      115,
+      55
+    ]
+  },
+  {
+    "id": "in-palak-paneer",
+    "name": "Palak Paneer (Spinach & Paneer)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 katori (150g)",
+    "calories": 260,
+    "protein": 14,
+    "fiber": 4.5,
+    "carbs": 10,
+    "fat": 18,
+    "emoji": "🥬",
+    "colorRgb": [
+      75,
+      125,
+      65
+    ]
+  },
+  {
+    "id": "in-rajma",
+    "name": "Rajma Curry (Kidney Beans)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 katori (150g)",
+    "calories": 200,
+    "protein": 11,
+    "fiber": 7.5,
+    "carbs": 28,
+    "fat": 4,
+    "emoji": "🫘",
+    "colorRgb": [
+      155,
+      65,
+      50
+    ]
+  },
+  {
+    "id": "in-roti",
+    "name": "Whole Wheat Rotis (2 pcs)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "2 rotis",
+    "calories": 170,
+    "protein": 6,
+    "fiber": 5.2,
+    "carbs": 34,
+    "fat": 1.5,
+    "emoji": "🫓",
+    "colorRgb": [
+      195,
+      165,
+      120
+    ]
+  },
+  {
+    "id": "in-soya",
+    "name": "Soya Chunks Curry",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "150g",
+    "calories": 172,
+    "protein": 26,
+    "fiber": 6,
+    "carbs": 12,
+    "fat": 2,
+    "emoji": "🍲",
+    "colorRgb": [
+      175,
+      115,
+      65
+    ]
+  },
+  {
+    "id": "in-dosa",
+    "name": "Masala Dosa (Restaurant)",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 dosa",
+    "calories": 390,
+    "protein": 8,
+    "fiber": 4,
+    "carbs": 56,
+    "fat": 14,
+    "emoji": "🥞",
+    "colorRgb": [
+      195,
+      155,
+      85
+    ]
+  },
+  {
+    "id": "in-idli-sambar",
+    "name": "Idli (2 pcs) + Sambar Bowl",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "2 idlis + 1 katori",
+    "calories": 240,
+    "protein": 9,
+    "fiber": 5.5,
+    "carbs": 42,
+    "fat": 3,
+    "emoji": "🥟",
+    "colorRgb": [
+      220,
+      210,
+      175
+    ]
+  },
+  {
+    "id": "in-poha",
+    "name": "Vegetable Poha",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 plate",
+    "calories": 250,
+    "protein": 5,
+    "fiber": 3.5,
+    "carbs": 44,
+    "fat": 6,
+    "emoji": "🍚",
+    "colorRgb": [
+      220,
+      200,
+      105
+    ]
+  },
+  {
+    "id": "in-aloo-paratha",
+    "name": "Aloo Paratha (with Ghee)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 paratha (100g)",
+    "calories": 300,
+    "protein": 7,
+    "fiber": 4,
+    "carbs": 38,
+    "fat": 13,
+    "emoji": "🫓",
+    "colorRgb": [
+      190,
+      155,
+      95
+    ]
+  },
+  {
+    "id": "in-pav-bhaji",
+    "name": "Pav Bhaji",
+    "cuisine": "Indian",
+    "source": "Restaurant",
+    "serving": "1 plate (300g)",
+    "calories": 480,
+    "protein": 11,
+    "fiber": 7,
+    "carbs": 64,
+    "fat": 19,
+    "emoji": "🍛",
+    "colorRgb": [
+      200,
+      95,
+      50
+    ]
+  },
+  {
+    "id": "in-khichdi",
+    "name": "Moong Dal Khichdi",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 210,
+    "protein": 9,
+    "fiber": 4,
+    "carbs": 35,
+    "fat": 4,
+    "emoji": "🥣",
+    "colorRgb": [
+      205,
+      185,
+      110
+    ]
+  },
+  {
+    "id": "in-egg-curry",
+    "name": "Indian Egg Curry (2 Eggs in Gravy)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "2 eggs + gravy",
+    "calories": 280,
+    "protein": 14,
+    "fiber": 2.5,
+    "carbs": 10,
+    "fat": 21,
+    "emoji": "🥚",
+    "colorRgb": [
+      195,
+      105,
+      55
+    ]
+  },
+  {
+    "id": "in-chilla",
+    "name": "Moong Dal Chilla (2 pcs)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "2 chillas",
+    "calories": 240,
+    "protein": 14,
+    "fiber": 7,
+    "carbs": 32,
+    "fat": 5,
+    "emoji": "🥞",
+    "colorRgb": [
+      195,
+      175,
+      85
+    ]
+  },
+  {
+    "id": "in-roasted-chana",
+    "name": "Roasted Chana (Chickpeas)",
+    "cuisine": "Indian",
+    "source": "Grocery",
+    "serving": "1 katori (40g)",
+    "calories": 145,
+    "protein": 8,
+    "fiber": 6,
+    "carbs": 22,
+    "fat": 2.5,
+    "emoji": "🥜",
+    "colorRgb": [
+      185,
+      150,
+      85
+    ]
+  },
+  {
+    "id": "it-margherita",
+    "name": "Margherita Pizza (2 Slices)",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "2 slices",
+    "calories": 510,
+    "protein": 22,
+    "fiber": 3.5,
+    "carbs": 48,
+    "fat": 25,
+    "emoji": "🍕",
+    "colorRgb": [
+      210,
+      95,
+      55
+    ]
+  },
+  {
+    "id": "it-pepperoni",
+    "name": "Pepperoni Pizza (2 Slices)",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "2 slices",
+    "calories": 560,
+    "protein": 24,
+    "fiber": 3,
+    "carbs": 52,
+    "fat": 28,
+    "emoji": "🍕",
+    "colorRgb": [
+      195,
+      75,
+      50
+    ]
+  },
+  {
+    "id": "it-bolognese",
+    "name": "Spaghetti Bolognese",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 bowl",
+    "calories": 810,
+    "protein": 39,
+    "fiber": 4,
+    "carbs": 89,
+    "fat": 33,
+    "emoji": "🍝",
+    "colorRgb": [
+      190,
+      85,
+      55
+    ]
+  },
+  {
+    "id": "it-pomodoro",
+    "name": "Spaghetti Pomodoro (Tomato & Basil)",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 bowl",
+    "calories": 700,
+    "protein": 21,
+    "fiber": 5,
+    "carbs": 91,
+    "fat": 28,
+    "emoji": "🍝",
+    "colorRgb": [
+      200,
+      85,
+      50
+    ]
+  },
+  {
+    "id": "it-lasagna",
+    "name": "Lasagna Bolognese",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 portion",
+    "calories": 1110,
+    "protein": 60,
+    "fiber": 6,
+    "carbs": 69,
+    "fat": 67,
+    "emoji": "🧀",
+    "colorRgb": [
+      195,
+      105,
+      55
+    ]
+  },
+  {
+    "id": "it-chkparm-home",
+    "name": "Chicken Parmesan (Light Homemade)",
+    "cuisine": "Italian",
+    "source": "Homemade",
+    "serving": "1 piece",
+    "calories": 320,
+    "protein": 28,
+    "fiber": 2,
+    "carbs": 12,
+    "fat": 10,
+    "emoji": "🍗",
+    "colorRgb": [
+      190,
+      105,
+      60
+    ]
+  },
+  {
+    "id": "it-chkparm-rest",
+    "name": "Chicken Parmesan (Restaurant)",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 entree",
+    "calories": 880,
+    "protein": 43,
+    "fiber": 4,
+    "carbs": 81,
+    "fat": 37,
+    "emoji": "🍝",
+    "colorRgb": [
+      195,
+      95,
+      55
+    ]
+  },
+  {
+    "id": "it-alfredo",
+    "name": "Fettuccine Alfredo w/ Chicken",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 entree",
+    "calories": 1280,
+    "protein": 65,
+    "fiber": 3,
+    "carbs": 88,
+    "fat": 75,
+    "emoji": "🍝",
+    "colorRgb": [
+      225,
+      215,
+      185
+    ]
+  },
+  {
+    "id": "it-ww-pasta",
+    "name": "Whole-Wheat Pasta & Turkey Bolognese",
+    "cuisine": "Italian",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 460,
+    "protein": 34,
+    "fiber": 7,
+    "carbs": 54,
+    "fat": 11,
+    "emoji": "🍝",
+    "colorRgb": [
+      175,
+      90,
+      60
+    ]
+  },
+  {
+    "id": "it-caprese",
+    "name": "Caprese Salad (Mozzarella & Olive Oil)",
+    "cuisine": "Italian",
+    "source": "Homemade",
+    "serving": "1 plate",
+    "calories": 290,
+    "protein": 16,
+    "fiber": 2,
+    "carbs": 6,
+    "fat": 22,
+    "emoji": "🍅",
+    "colorRgb": [
+      165,
+      120,
+      85
+    ]
+  },
+  {
+    "id": "it-prosciutto-panini",
+    "name": "Prosciutto Grilled Cheese Sandwich",
+    "cuisine": "Italian",
+    "source": "Restaurant",
+    "serving": "1 sandwich",
+    "calories": 730,
+    "protein": 42,
+    "fiber": 2,
+    "carbs": 51,
+    "fat": 38,
+    "emoji": "🥪",
+    "colorRgb": [
+      200,
+      165,
+      110
+    ]
+  },
+  {
+    "id": "it-minestrone",
+    "name": "Hearty Minestrone Bean Soup",
+    "cuisine": "Italian",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 210,
+    "protein": 9,
+    "fiber": 7,
+    "carbs": 34,
+    "fat": 4,
+    "emoji": "🥣",
+    "colorRgb": [
+      180,
+      90,
+      50
+    ]
+  },
+  {
+    "id": "it-shrimp-risotto",
+    "name": "Lemon Pea & Shrimp Risotto",
+    "cuisine": "Italian",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 430,
+    "protein": 28,
+    "fiber": 4,
+    "carbs": 54,
+    "fat": 10,
+    "emoji": "🍤",
+    "colorRgb": [
+      205,
+      195,
+      130
+    ]
+  },
+  {
+    "id": "mx-burrito-asada",
+    "name": "Carne Asada Burrito (Large)",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "1 burrito (320g)",
+    "calories": 592,
+    "protein": 29.4,
+    "fiber": 9,
+    "carbs": 75.2,
+    "fat": 24,
+    "emoji": "🌯",
+    "colorRgb": [
+      185,
+      150,
+      105
+    ]
+  },
+  {
+    "id": "mx-burrito-chk",
+    "name": "Chicken Burrito (Regular)",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "1 burrito (361g)",
+    "calories": 520,
+    "protein": 33,
+    "fiber": 6,
+    "carbs": 63,
+    "fat": 15,
+    "emoji": "🌯",
+    "colorRgb": [
+      190,
+      155,
+      110
+    ]
+  },
+  {
+    "id": "mx-tacos-asada",
+    "name": "Carne Asada Tacos (2 Corn Tortillas)",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "2 tacos",
+    "calories": 280,
+    "protein": 16,
+    "fiber": 6,
+    "carbs": 28,
+    "fat": 12,
+    "emoji": "🌮",
+    "colorRgb": [
+      165,
+      130,
+      80
+    ]
+  },
+  {
+    "id": "mx-tacos-chk",
+    "name": "Chicken Tacos (2 Corn Tortillas)",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "2 tacos",
+    "calories": 280,
+    "protein": 18,
+    "fiber": 6,
+    "carbs": 30,
+    "fat": 10,
+    "emoji": "🌮",
+    "colorRgb": [
+      185,
+      145,
+      85
+    ]
+  },
+  {
+    "id": "mx-quesadilla",
+    "name": "Chicken Quesadilla (Regular)",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "1 quesadilla",
+    "calories": 350,
+    "protein": 22,
+    "fiber": 3,
+    "carbs": 28,
+    "fat": 16,
+    "emoji": "🫓",
+    "colorRgb": [
+      205,
+      165,
+      95
+    ]
+  },
+  {
+    "id": "mx-bean-burrito",
+    "name": "Bean & Cheese Burrito",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "1 burrito",
+    "calories": 550,
+    "protein": 20,
+    "fiber": 11,
+    "carbs": 66,
+    "fat": 27,
+    "emoji": "🌯",
+    "colorRgb": [
+      190,
+      155,
+      110
+    ]
+  },
+  {
+    "id": "mx-fajitas-chk",
+    "name": "Stovetop Chicken Fajitas (2 Tortillas)",
+    "cuisine": "Mexican",
+    "source": "Homemade",
+    "serving": "2 fajitas",
+    "calories": 550,
+    "protein": 49,
+    "fiber": 7,
+    "carbs": 57,
+    "fat": 11,
+    "emoji": "🌮",
+    "colorRgb": [
+      180,
+      125,
+      70
+    ]
+  },
+  {
+    "id": "mx-home-bowl",
+    "name": "Chicken & Black Bean Burrito Bowl",
+    "cuisine": "Mexican",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 540,
+    "protein": 42,
+    "fiber": 12,
+    "carbs": 54,
+    "fat": 15,
+    "emoji": "🥗",
+    "colorRgb": [
+      120,
+      135,
+      75
+    ]
+  },
+  {
+    "id": "mx-black-beans",
+    "name": "Black Beans Cooked",
+    "cuisine": "Mexican",
+    "source": "Grocery",
+    "serving": "1/2 cup (86g)",
+    "calories": 114,
+    "protein": 7.6,
+    "fiber": 7.5,
+    "carbs": 20,
+    "fat": 0.5,
+    "emoji": "🫘",
+    "colorRgb": [
+      55,
+      50,
+      55
+    ]
+  },
+  {
+    "id": "mx-pinto-beans",
+    "name": "Pinto Beans Cooked",
+    "cuisine": "Mexican",
+    "source": "Grocery",
+    "serving": "1/2 cup (86g)",
+    "calories": 122,
+    "protein": 7.7,
+    "fiber": 7.7,
+    "carbs": 22,
+    "fat": 0.6,
+    "emoji": "🫘",
+    "colorRgb": [
+      145,
+      110,
+      85
+    ]
+  },
+  {
+    "id": "mx-guac-chips",
+    "name": "Guacamole & Tortilla Chips",
+    "cuisine": "Mexican",
+    "source": "Restaurant",
+    "serving": "1 side",
+    "calories": 340,
+    "protein": 5,
+    "fiber": 7,
+    "carbs": 32,
+    "fat": 22,
+    "emoji": "🥑",
+    "colorRgb": [
+      130,
+      165,
+      75
+    ]
+  },
+  {
+    "id": "us-chk-breast",
+    "name": "Grilled Chicken Breast",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "100g cooked",
+    "calories": 166,
+    "protein": 31,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 3.6,
+    "emoji": "🍗",
+    "colorRgb": [
+      205,
+      175,
+      135
+    ]
+  },
+  {
+    "id": "us-salmon",
+    "name": "Baked Atlantic Salmon",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "150g cooked",
+    "calories": 312,
+    "protein": 30.6,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 20.1,
+    "emoji": "🐟",
+    "colorRgb": [
+      215,
+      135,
+      105
+    ]
+  },
+  {
+    "id": "us-tuna",
+    "name": "Light Tuna in Water (Drained)",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "3 oz (85g)",
+    "calories": 90,
+    "protein": 20,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 0.8,
+    "emoji": "🐟",
+    "colorRgb": [
+      195,
+      175,
+      165
+    ]
+  },
+  {
+    "id": "us-greek-yogurt",
+    "name": "Plain Nonfat Greek Yogurt",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 container (170g)",
+    "calories": 100,
+    "protein": 17,
+    "fiber": 0,
+    "carbs": 6,
+    "fat": 0,
+    "emoji": "🥛",
+    "colorRgb": [
+      240,
+      240,
+      238
+    ]
+  },
+  {
+    "id": "us-cottage-cheese",
+    "name": "2% Cottage Cheese + Raspberries",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 cup + 1/2 cup",
+    "calories": 215,
+    "protein": 24.4,
+    "fiber": 4,
+    "carbs": 14,
+    "fat": 5,
+    "emoji": "🥣",
+    "colorRgb": [
+      235,
+      225,
+      228
+    ]
+  },
+  {
+    "id": "us-yogurt-bowl",
+    "name": "Greek Yogurt + Raspberries + Almonds",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 270,
+    "protein": 22,
+    "fiber": 9,
+    "carbs": 22,
+    "fat": 9,
+    "emoji": "🍓",
+    "colorRgb": [
+      220,
+      165,
+      175
+    ]
+  },
+  {
+    "id": "us-eggs-toast",
+    "name": "3 Eggs & Spinach w/ 2 Whole-Wheat Toast",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "1 plate",
+    "calories": 420,
+    "protein": 26,
+    "fiber": 5,
+    "carbs": 30,
+    "fat": 21,
+    "emoji": "🍳",
+    "colorRgb": [
+      205,
+      175,
+      90
+    ]
+  },
+  {
+    "id": "us-whey",
+    "name": "Whey Protein Shake",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 scoop",
+    "calories": 120,
+    "protein": 24,
+    "fiber": 1,
+    "carbs": 3,
+    "fat": 1.5,
+    "emoji": "🥤",
+    "colorRgb": [
+      165,
+      130,
+      105
+    ]
+  },
+  {
+    "id": "us-oats",
+    "name": "Rolled Oats w/ Chia & Berries",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "1 bowl",
+    "calories": 310,
+    "protein": 11,
+    "fiber": 10,
+    "carbs": 50,
+    "fat": 7,
+    "emoji": "🥣",
+    "colorRgb": [
+      195,
+      175,
+      155
+    ]
+  },
+  {
+    "id": "us-lentils",
+    "name": "Cooked Lentils",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1/2 cup (99g)",
+    "calories": 115,
+    "protein": 9,
+    "fiber": 7.8,
+    "carbs": 20,
+    "fat": 0.4,
+    "emoji": "🫘",
+    "colorRgb": [
+      135,
+      110,
+      75
+    ]
+  },
+  {
+    "id": "us-almonds",
+    "name": "Roasted Almonds",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 oz (23 almonds)",
+    "calories": 164,
+    "protein": 6,
+    "fiber": 3.5,
+    "carbs": 6,
+    "fat": 14,
+    "emoji": "🥜",
+    "colorRgb": [
+      165,
+      125,
+      85
+    ]
+  },
+  {
+    "id": "us-fairlife-26",
+    "name": "Fairlife Core Power Shake (26g)",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "14 fl oz bottle",
+    "calories": 170,
+    "protein": 26,
+    "fiber": 2,
+    "carbs": 8,
+    "fat": 4.5,
+    "emoji": "🥛",
+    "colorRgb": [
+      120,
+      85,
+      70
+    ]
+  },
+  {
+    "id": "ff-innout-ps",
+    "name": "In-N-Out Double-Double Protein Style",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 burger (lettuce wrap)",
+    "calories": 460,
+    "protein": 30,
+    "fiber": 2,
+    "carbs": 12,
+    "fat": 32,
+    "emoji": "🥬",
+    "colorRgb": [
+      125,
+      155,
+      85
+    ]
+  },
+  {
+    "id": "ff-sg-harvest",
+    "name": "Sweetgreen Harvest Bowl",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 700,
+    "protein": 37,
+    "fiber": 9,
+    "carbs": 60,
+    "fat": 35,
+    "emoji": "🥗",
+    "colorRgb": [
+      130,
+      145,
+      75
+    ]
+  },
+  {
+    "id": "ff-sg-pesto",
+    "name": "Sweetgreen Chicken Pesto Parm Bowl",
+    "cuisine": "American",
+    "source": "Fast Food",
+    "serving": "1 bowl",
+    "calories": 525,
+    "protein": 35,
+    "fiber": 6,
+    "carbs": 38,
+    "fat": 23,
+    "emoji": "🥗",
+    "colorRgb": [
+      105,
+      145,
+      75
+    ]
+  },
+  {
+    "id": "us-edamame",
+    "name": "Shelled Edamame (Cooked)",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 cup",
+    "calories": 188,
+    "protein": 18.5,
+    "fiber": 8.1,
+    "carbs": 14,
+    "fat": 8,
+    "emoji": "🫛",
+    "colorRgb": [
+      120,
+      165,
+      75
+    ]
+  },
+  {
+    "id": "us-jerky",
+    "name": "Beef Jerky",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 oz",
+    "calories": 116,
+    "protein": 9.4,
+    "fiber": 0.5,
+    "carbs": 3,
+    "fat": 7,
+    "emoji": "🥩",
+    "colorRgb": [
+      125,
+      65,
+      50
+    ]
+  },
+  {
+    "id": "us-hb-eggs",
+    "name": "Hard-Boiled Eggs (2 Large)",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "2 eggs",
+    "calories": 155,
+    "protein": 12.6,
+    "fiber": 0,
+    "carbs": 1,
+    "fat": 10.6,
+    "emoji": "🥚",
+    "colorRgb": [
+      235,
+      225,
+      195
+    ]
+  },
+  {
+    "id": "us-carrots-hummus",
+    "name": "Baby Carrots & Hummus",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "10 carrots + 1/4 cup",
+    "calories": 181,
+    "protein": 5.4,
+    "fiber": 6.3,
+    "carbs": 21,
+    "fat": 8,
+    "emoji": "🥕",
+    "colorRgb": [
+      220,
+      140,
+      65
+    ]
+  },
+  {
+    "id": "us-apple-pb",
+    "name": "Apple w/ Peanut Butter",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "1 apple + 1 tbsp",
+    "calories": 190,
+    "protein": 4,
+    "fiber": 5.2,
+    "carbs": 28,
+    "fat": 8,
+    "emoji": "🍎",
+    "colorRgb": [
+      195,
+      95,
+      70
+    ]
+  },
+  {
+    "id": "in-tikka-masala",
+    "name": "Chicken Tikka Masala (Tray/Bowl)",
+    "cuisine": "Indian",
+    "source": "Grocery",
+    "serving": "1 tray (241g)",
+    "calories": 360,
+    "protein": 24,
+    "fiber": 3,
+    "carbs": 34,
+    "fat": 14,
+    "emoji": "🍛",
+    "colorRgb": [
+      205,
+      100,
+      50
+    ]
+  },
+  {
+    "id": "mx-enchilada-chk",
+    "name": "Chicken Enchiladas (Roasted Garlic)",
+    "cuisine": "Mexican",
+    "source": "Grocery",
+    "serving": "1 enchilada",
+    "calories": 220,
+    "protein": 12,
+    "fiber": 2,
+    "carbs": 22,
+    "fat": 9,
+    "emoji": "🌯",
+    "colorRgb": [
+      190,
+      95,
+      60
+    ]
+  },
+  {
+    "id": "wm-gv-chkbreast",
+    "name": "Great Value Boneless Skinless Chicken Breasts",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "4 oz (112g)",
+    "calories": 100,
+    "protein": 20,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 2.5,
+    "emoji": "🍗",
+    "colorRgb": [
+      225,
+      200,
+      175
+    ]
+  },
+  {
+    "id": "wm-gv-broccoli",
+    "name": "Great Value Frozen Broccoli Florets",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 cup (85g)",
+    "calories": 30,
+    "protein": 3,
+    "fiber": 3,
+    "carbs": 5,
+    "fat": 0,
+    "emoji": "🥦",
+    "colorRgb": [
+      70,
+      130,
+      65
+    ]
+  },
+  {
+    "id": "wm-gv-mixveg",
+    "name": "Great Value Frozen Mixed Vegetables",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 serving",
+    "calories": 60,
+    "protein": 2,
+    "fiber": 2,
+    "carbs": 10,
+    "fat": 0,
+    "emoji": "🥕",
+    "colorRgb": [
+      130,
+      145,
+      70
+    ]
+  },
+  {
+    "id": "wm-gv-tmeatballs",
+    "name": "Great Value Turkey Meatballs",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "85g serving",
+    "calories": 150,
+    "protein": 14,
+    "fiber": 0,
+    "carbs": 8,
+    "fat": 7,
+    "emoji": "🧆",
+    "colorRgb": [
+      145,
+      95,
+      70
+    ]
+  },
+  {
+    "id": "wm-gv-meatballs",
+    "name": "Great Value Homestyle Meatballs",
+    "cuisine": "Italian",
+    "source": "Walmart Frozen",
+    "serving": "85g serving",
+    "calories": 270,
+    "protein": 13,
+    "fiber": 2,
+    "carbs": 7,
+    "fat": 21,
+    "emoji": "🍝",
+    "colorRgb": [
+      140,
+      80,
+      60
+    ]
+  },
+  {
+    "id": "wm-gv-salmon",
+    "name": "Great Value Skinless Salmon Fillets",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "4 oz",
+    "calories": 100,
+    "protein": 19,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 3,
+    "emoji": "🐟",
+    "colorRgb": [
+      220,
+      135,
+      105
+    ]
+  },
+  {
+    "id": "wm-gv-tilapia",
+    "name": "Great Value Frozen Tilapia Fillets",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "4 oz (112g)",
+    "calories": 100,
+    "protein": 20,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 2,
+    "emoji": "🐠",
+    "colorRgb": [
+      225,
+      220,
+      210
+    ]
+  },
+  {
+    "id": "wm-gv-tripleberry",
+    "name": "Great Value Triple Berry Blend",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 cup (140g)",
+    "calories": 60,
+    "protein": 1,
+    "fiber": 4,
+    "carbs": 15,
+    "fat": 0,
+    "emoji": "🫐",
+    "colorRgb": [
+      125,
+      65,
+      110
+    ]
+  },
+  {
+    "id": "wm-gv-edamame",
+    "name": "Great Value Frozen Edamame",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 cup (85g)",
+    "calories": 90,
+    "protein": 10,
+    "fiber": 4,
+    "carbs": 6,
+    "fat": 4,
+    "emoji": "🫛",
+    "colorRgb": [
+      115,
+      165,
+      75
+    ]
+  },
+  {
+    "id": "wm-hc-marinara",
+    "name": "Healthy Choice Meatball Marinara Bowl",
+    "cuisine": "Italian",
+    "source": "Walmart Frozen",
+    "serving": "1 bowl (283g)",
+    "calories": 280,
+    "protein": 18,
+    "fiber": 6,
+    "carbs": 36,
+    "fat": 6,
+    "emoji": "🍲",
+    "colorRgb": [
+      185,
+      75,
+      55
+    ]
+  },
+  {
+    "id": "wm-rg-nuggets",
+    "name": "Real Good Foods Chicken Nuggets",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "4 oz (112g)",
+    "calories": 150,
+    "protein": 23,
+    "fiber": 1,
+    "carbs": 5,
+    "fat": 5,
+    "emoji": "🍗",
+    "colorRgb": [
+      200,
+      145,
+      80
+    ]
+  },
+  {
+    "id": "wm-gv-shrimp",
+    "name": "Great Value Cooked Medium Shrimp",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "3 oz (84g)",
+    "calories": 70,
+    "protein": 12,
+    "fiber": 0,
+    "carbs": 2,
+    "fat": 1.5,
+    "emoji": "🍤",
+    "colorRgb": [
+      230,
+      155,
+      130
+    ]
+  },
+  {
+    "id": "wm-gv-beef80",
+    "name": "Great Value 80/20 Beef Burger Patty",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 patty (113g)",
+    "calories": 300,
+    "protein": 19,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 25,
+    "emoji": "🍔",
+    "colorRgb": [
+      130,
+      80,
+      65
+    ]
+  },
+  {
+    "id": "wm-gv-beef75",
+    "name": "Great Value 75/25 Pure Beef Burger",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 burger (113g)",
+    "calories": 330,
+    "protein": 18,
+    "fiber": 0,
+    "carbs": 0,
+    "fat": 28,
+    "emoji": "🍔",
+    "colorRgb": [
+      125,
+      75,
+      60
+    ]
+  },
+  {
+    "id": "wm-gv-waffles",
+    "name": "Great Value Homestyle Waffles",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "2 waffles",
+    "calories": 130,
+    "protein": 3,
+    "fiber": 1,
+    "carbs": 22,
+    "fat": 3,
+    "emoji": "🧇",
+    "colorRgb": [
+      215,
+      175,
+      105
+    ]
+  },
+  {
+    "id": "wm-be-stirfry",
+    "name": "Birds Eye Asian Stir Fry Vegetables",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 cup (112g)",
+    "calories": 60,
+    "protein": 2,
+    "fiber": 2,
+    "carbs": 11,
+    "fat": 0,
+    "emoji": "🥬",
+    "colorRgb": [
+      105,
+      145,
+      70
+    ]
+  },
+  {
+    "id": "wm-gv-bfburrito",
+    "name": "Great Value Sausage Egg & Cheese Burrito",
+    "cuisine": "Mexican",
+    "source": "Walmart Frozen",
+    "serving": "1 burrito (4 oz)",
+    "calories": 290,
+    "protein": 10,
+    "fiber": 0,
+    "carbs": 33,
+    "fat": 13,
+    "emoji": "🌯",
+    "colorRgb": [
+      210,
+      175,
+      125
+    ]
+  },
+  {
+    "id": "wm-gv-beanburrito",
+    "name": "Great Value Bean & Cheese Burrito",
+    "cuisine": "Mexican",
+    "source": "Walmart Frozen",
+    "serving": "1 burrito (113g)",
+    "calories": 250,
+    "protein": 9,
+    "fiber": 3,
+    "carbs": 40,
+    "fat": 6,
+    "emoji": "🌯",
+    "colorRgb": [
+      195,
+      160,
+      115
+    ]
+  },
+  {
+    "id": "wm-gv-chkclub",
+    "name": "Great Value Breaded Chicken Club Sandwich",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 sandwich (5.7 oz)",
+    "calories": 430,
+    "protein": 20,
+    "fiber": 2,
+    "carbs": 47,
+    "fat": 17,
+    "emoji": "🥪",
+    "colorRgb": [
+      200,
+      150,
+      95
+    ]
+  },
+  {
+    "id": "wm-gv-spicypatty",
+    "name": "Great Value Spicy Breaded Chicken Patty",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 patty",
+    "calories": 180,
+    "protein": 11,
+    "fiber": 0,
+    "carbs": 12,
+    "fat": 10,
+    "emoji": "🍗",
+    "colorRgb": [
+      195,
+      125,
+      70
+    ]
+  },
+  {
+    "id": "wm-gv-croissant",
+    "name": "Great Value Sausage Egg & Cheese Croissant",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 sandwich",
+    "calories": 350,
+    "protein": 14,
+    "fiber": 1,
+    "carbs": 28,
+    "fat": 21,
+    "emoji": "🥐",
+    "colorRgb": [
+      215,
+      165,
+      95
+    ]
+  },
+  {
+    "id": "wm-gv-biscuit",
+    "name": "Great Value Sausage Egg & Cheese Biscuit",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "1 sandwich (4.7 oz)",
+    "calories": 390,
+    "protein": 12,
+    "fiber": 1,
+    "carbs": 34,
+    "fat": 22,
+    "emoji": "🥯",
+    "colorRgb": [
+      210,
+      170,
+      105
+    ]
+  },
+  {
+    "id": "wm-breyers-choc",
+    "name": "Breyers Chocolate Ice Cream",
+    "cuisine": "American",
+    "source": "Walmart Frozen",
+    "serving": "2/3 cup (86g)",
+    "calories": 180,
+    "protein": 3,
+    "fiber": 1,
+    "carbs": 22,
+    "fat": 9,
+    "emoji": "🍨",
+    "colorRgb": [
+      95,
+      60,
+      45
+    ]
+  },
+  {
+    "id": "cs-kirkland-chunks",
+    "name": "Kirkland Lightly Breaded Chicken Chunks",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "3 oz (84g)",
+    "calories": 140,
+    "protein": 16,
+    "fiber": 0,
+    "carbs": 9,
+    "fat": 5,
+    "emoji": "🍗",
+    "colorRgb": [
+      200,
+      150,
+      90
+    ]
+  },
+  {
+    "id": "hm-brownie-mix",
+    "name": "Fudge Brownie (Bake Mix, Prepared)",
+    "cuisine": "American",
+    "source": "Homemade",
+    "serving": "1 square (1/20 pan)",
+    "calories": 160,
+    "protein": 2,
+    "fiber": 0.5,
+    "carbs": 22,
+    "fat": 7,
+    "emoji": "🍫",
+    "colorRgb": [
+      75,
+      45,
+      35
+    ]
+  },
+  {
+    "id": "pr-built-puff",
+    "name": "Built Puff Protein Bar",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 bar (40g)",
+    "calories": 140,
+    "protein": 17,
+    "fiber": 0,
+    "carbs": 14,
+    "fat": 3,
+    "emoji": "🍫",
+    "colorRgb": [
+      90,
+      60,
+      50
+    ]
+  },
+  {
+    "id": "pr-premier-bar",
+    "name": "Premier Protein Bar",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 bar (72g)",
+    "calories": 290,
+    "protein": 30,
+    "fiber": 3,
+    "carbs": 26,
+    "fat": 7,
+    "emoji": "🍫",
+    "colorRgb": [
+      100,
+      65,
+      50
+    ]
+  },
+  {
+    "id": "pr-premier-shake",
+    "name": "Premier Protein Shake (30g)",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "11 fl oz shake",
+    "calories": 160,
+    "protein": 30,
+    "fiber": 2,
+    "carbs": 4,
+    "fat": 3,
+    "emoji": "🥤",
+    "colorRgb": [
+      110,
+      75,
+      60
+    ]
+  },
+  {
+    "id": "pr-on-whey",
+    "name": "Optimum Nutrition Gold Standard Whey",
+    "cuisine": "American",
+    "source": "Grocery",
+    "serving": "1 scoop (30.4g)",
+    "calories": 120,
+    "protein": 24,
+    "fiber": 0,
+    "carbs": 3,
+    "fat": 1,
+    "emoji": "🥛",
+    "colorRgb": [
+      130,
+      95,
+      75
+    ]
+  },
+  {
+    "id": "in-masala-chai",
+    "name": "Indian Masala Chai (w/ Milk & Sugar)",
+    "cuisine": "Indian",
+    "source": "Homemade",
+    "serving": "1 cup (240g)",
+    "calories": 139,
+    "protein": 4.3,
+    "fiber": 0.5,
+    "carbs": 19.7,
+    "fat": 5,
+    "emoji": "☕",
+    "colorRgb": [
+      185,
+      145,
+      105
+    ]
+  }
+]
